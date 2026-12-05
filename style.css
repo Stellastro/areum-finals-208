@@ -42,3 +42,72 @@ pre,textarea{font-size:16px;min-height:230px}
 @media(max-width:520px){.home-hero{grid-template-columns:1fr;gap:15px;padding-top:30px}.home-hero h1{font-size:36px}.cradle-widget{max-width:420px;justify-self:center}.cradle-help{margin-top:-10px}.subject-grid{grid-template-columns:1fr}.subject-card{min-height:205px}.tabs button{font-size:16px}.topbar{height:70px}.section-heading h2{font-size:25px}.unit-label select{font-size:16px}.memory-text input,.memory-text select{max-width:140px}}
 
 .disabled .archive-mark{opacity:.45}.site-version{letter-spacing:0;color:#9585a8}
+/* 0·1단원 학습 자료 */
+.lesson{scroll-margin-top:20px}
+.lesson h3{font-size:21px}
+.lesson>p{font-size:18px;white-space:pre-line;line-height:1.9}
+.lesson-index{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.lesson-index a{font-size:15px;border:1px solid #e5ddee;background:white;color:#7b639d;padding:7px 12px;border-radius:7px;text-decoration:none}
+.lesson-index a:hover{background:#f1ebf9}
+.lesson-points{padding-left:23px;color:#72677d;font-size:17px;line-height:1.9}
+.lesson-points li{margin:10px 0}
+.table-scroll{overflow-x:auto;margin:18px 0}
+.table-scroll table{width:100%;border-collapse:collapse;font-size:16px;text-align:left;line-height:1.8}
+.table-scroll th{color:#705789;background:#f4effb;font-weight:700}
+.table-scroll td,.table-scroll th{border:1px solid #e8e0f0;padding:12px 14px;vertical-align:top;min-width:120px}
+.table-scroll td{color:#6a6074}
+.table-scroll tr:nth-child(even){background:#fdfbff}
+.table-scroll td:first-child{color:#5b486e;font-weight:650}
+.visual-box,.exam-reference{background:#fcfaff;border:1px solid #e6ddf0;border-radius:10px;padding:18px;margin:20px 0}
+.rules{font-size:15px!important;line-height:1.9!important;color:#8c7c9a}
+.tree-scroll{width:100%;overflow-x:auto}
+.search-tree{display:block;width:100%;min-width:460px;max-width:680px;height:auto;margin:auto}
+.search-tree line{stroke:#c9b9de;stroke-width:2}
+.search-tree .edge-cost{font-size:18px;fill:#806393;stroke:#fcfaff;stroke-width:5px;paint-order:stroke}
+.tree-node circle{fill:white;stroke:#c6b6da;stroke-width:2}
+.tree-node text{font-family:inherit}
+.node-name{font-size:19px;font-weight:750;text-anchor:middle;fill:#71558d}
+.node-h{font-size:16px;fill:#9275a8;text-anchor:middle;stroke:#fcfaff;stroke-width:4px;paint-order:stroke}
+.tree-node.waiting circle{fill:#f0e8f9;stroke:#ac8ecb;stroke-dasharray:4 3}
+.tree-node.seen circle{fill:#d7c6ed;stroke:#9d7cbf}
+.tree-node.now circle{fill:#8060ac;stroke:#69508c;stroke-dasharray:none;stroke-width:3}
+.tree-node.now .node-name{fill:#fff}
+.trace-state{background:white;border:1px solid #eee6f4;border-radius:9px;margin-top:18px;padding:18px;font-size:16px;line-height:1.9;overflow-wrap:anywhere}
+.trace-state p{margin:9px 0}
+.trace-state strong{color:#72528f}
+.frontier{display:block;margin-top:5px;background:#f6f1fb;padding:9px 12px;border-radius:5px}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;color:#9582a7;border-bottom:1px solid #eee6f4;padding-bottom:9px}
+.goal-message{color:#5e946e;font-weight:750}
+.graph-text,.source-list{margin-top:15px;font-size:16px;color:#8a749c}
+.graph-text summary,.source-list summary{cursor:pointer}
+.source-list a{color:#80609e}
+.source-list li{margin:12px 0}
+.graph-controls button{font-size:16px;padding:9px 14px}
+.graph-controls button:disabled{opacity:.4;cursor:default}
+.jug-pair{display:flex;justify-content:center;align-items:end;gap:60px;margin-top:20px}
+.jug-pair>div{text-align:center}
+.jug{width:85px;height:155px;border:3px solid #c1abd8;border-top:0;border-radius:0 0 14px 14px;position:relative;overflow:hidden;background:#faf7ff}
+.jug.small{height:110px}
+.jug>[data-fill]{position:absolute;bottom:0;width:100%;background:#c9b4e5;transition:height .4s ease}
+.jug strong{position:relative;z-index:1;display:grid;place-items:center;height:100%;color:#5d4775;font-size:24px}
+.jug-pair p{font-size:16px;color:#8b749f;margin:8px 0}
+.water-action{min-height:56px;text-align:center;color:#795d95;font-size:17px;line-height:1.8}
+.water-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;border-top:1px solid #e6dcef;padding-top:15px}
+.water-layout h4{font-size:17px;margin:5px 0 14px;color:#79628c}
+.water-sequence{list-style:none;padding:0;margin:0;counter-reset:steps}
+.water-sequence li{padding:10px 13px;margin:5px 0;border:1px solid transparent;border-radius:6px;font-size:15px;color:#a090af}
+.water-sequence b{display:block;font-size:18px;color:#826498}
+.water-tree,.water-tree ul{list-style:none;padding-left:16px;margin:7px 0}
+.water-tree ul{border-left:1px solid #d9cae8}
+.water-tree li{margin:7px 0;color:#9c8aa9;font-size:15px}
+.water-tree span{display:inline-block;border:1px solid #e0d4ed;background:white;border-radius:6px;padding:4px 10px;color:#80668e}
+.water-tree .omitted{font-size:14px}
+.current-water{background:#eee4fa!important;border-color:#a685c7!important;color:#61427e!important}
+.exam-reference h3{font-size:20px;margin:0 0 10px}
+.exam-buttons{flex-wrap:wrap}
+.exam-buttons button{font-size:17px}
+.brand{font-size:22px;letter-spacing:.04em}
+.brand small{font-size:15px}
+.code-grid pre{font-size:15px}
+.code-grid textarea{font-size:16px}
+@media(max-width:650px){.water-layout{grid-template-columns:1fr}.lesson h3{font-size:20px}.table-scroll table{font-size:16px}.table-scroll th,.table-scroll td{padding:10px;min-width:115px}.code-grid{grid-template-columns:1fr}.visual-box,.exam-reference{padding:12px}.trace-state{padding:12px}.graph-controls button{font-size:15px;padding:8px 10px}.search-tree{min-width:430px}.lesson-index a{font-size:14px}.lesson-points{font-size:16px}}
