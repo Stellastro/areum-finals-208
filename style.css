@@ -40,3 +40,5 @@ pre,textarea{font-size:16px;min-height:230px}
 .exam-info{gap:28px}
 @media(max-width:800px){.home-hero{padding:35px 20px 30px}.cradle-help{font-size:13px;flex-wrap:wrap}.tabs button{font-size:17px}.subject-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.home-hero{grid-template-columns:1fr;gap:15px;padding-top:30px}.home-hero h1{font-size:36px}.cradle-widget{max-width:420px;justify-self:center}.cradle-help{margin-top:-10px}.subject-grid{grid-template-columns:1fr}.subject-card{min-height:205px}.tabs button{font-size:16px}.topbar{height:70px}.section-heading h2{font-size:25px}.unit-label select{font-size:16px}.memory-text input,.memory-text select{max-width:140px}}
+
+.disabled .archive-mark{opacity:.45}.site-version{letter-spacing:0;color:#9585a8}
