@@ -2,12 +2,12 @@
 (() => {
 'use strict';
 window.mountCradle = function(host) {
-  host.innerHTML = `<svg class="cradle" viewBox="0 0 520 320" aria-label="뉴턴의 요람. 양 끝 추를 잡아 바깥쪽으로 당긴 후 놓으세요.">
+  host.innerHTML = `<svg class="cradle" viewBox="0 0 520 320" aria-label="뉴턴의 요람. 양 끝 추를 바깥쪽으로 당긴 후 놓기.">
     <defs><radialGradient id="ball-shade" cx="32%" cy="27%" r="75%"><stop offset="0" stop-color="#e6dbfa"/><stop offset="0.55" stop-color="#bca3df"/><stop offset="1" stop-color="#9474bf"/></radialGradient></defs>
     <path class="cradle-frame" d="M105 275 L105 56 Q105 39 123 39 H397 Q415 39 415 56 V275"/>
     <path class="cradle-base" d="M84 278 H436"/>
     ${[184,222,260,298,336].map((x,i)=>`<g data-bob="${i}"><line class="cradle-string" x1="${x}" y1="51" x2="${x}" y2="217"/><g class="bob ${i===0||i===4?'grabbable':''}" ${i===0||i===4?`tabindex="0" role="button" aria-label="${i===0?'왼쪽':'오른쪽'} 추. 드래그하거나 방향키로 당기고 스페이스로 놓기"`:''} transform="translate(${x} 217)"><circle class="hit-area" r="27"/><circle class="ball" r="19"/></g></g>`).join('')}
-  </svg><div class="cradle-help">양 끝 추를 잡아 당겼다 놓아 보세요.<button class="cradle-reset" type="button">초기화</button></div>`;
+  </svg><div class="cradle-help">양 끝 추를 당겼다 놓기<button class="cradle-reset" type="button">초기화</button></div>`;
   const svg=host.querySelector('svg'), bobs=[0,4].map(i=>host.querySelector(`[data-bob="${i}"]`));
   const pivots=[184,336], length=166, theta=[0,0], velocity=[0,0];
   let held=-1, pointerId=null, frame=0, last=0, disposed=false;

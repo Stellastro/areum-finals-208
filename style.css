@@ -350,3 +350,8 @@ pre{max-width:100%;white-space:pre;tab-size:4}
   html{scroll-behavior:auto}
   .subject-card,.jug>[data-fill]{transition:none}
 }
+
+/* v1.7: 학습 메뉴는 내용·암기·문제의 세 항목 */
+@media(max-width:800px){
+ .tabs,.exam-mode .tabs,.editor-mode .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
