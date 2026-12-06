@@ -210,3 +210,143 @@ pre,textarea{font-size:16px;min-height:230px}
 .weighted-tree .edge-cost{font-size:27px}
 @media(max-width:900px){.exam-reference>.reference-head{position:sticky;top:-12px;background:#fcfaff;z-index:1;padding:5px 0}.exam-reference #reference-body>.rules{display:none}}
 @media(min-width:901px){.options:has(.ds-choice){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v1.5: 선택 버튼 대비와 작은 화면 레이아웃 */
+/* 일반 버튼 배경이 .primary의 배경을 덮어쓰지 않도록 합니다. */
+.exam-buttons button.primary,
+.graph-controls button.primary{
+  background:var(--dark);
+  border-color:var(--dark);
+  color:#fff!important;
+}
+.workspace-grid{grid-template-columns:205px minmax(0,1fr)}
+.code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workspace-grid>*,.code-grid>*,.exam-layout>*,.editor-grid>*,.home-hero>*{min-width:0}
+.lesson-top{align-items:flex-start}
+.lesson-no,.question-title>span,.question-title>small,.option-number{flex-shrink:0}
+.lesson h3,.course-head h1,.unit-intro,.notice,.lesson-points,.source-list,
+.question-title strong,.choice-content,.answer,.feedback,.editor-help,
+.ed-question-picks label,.rich-body,.result,.card-content h3{
+  overflow-wrap:anywhere;
+}
+.question-title strong,.choice-content,.answer p,.feedback{white-space:pre-wrap}
+.unit-label select{min-width:0;max-width:100%}
+.lesson-image img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto}
+.table-scroll,.tree-scroll,.ed-table-wrap{max-width:100%;overscroll-behavior-x:contain}
+.table-scroll,.tree-scroll,.ed-table-wrap,.ds-cells,pre{-webkit-overflow-scrolling:touch}
+pre{max-width:100%;white-space:pre;tab-size:4}
+.code-grid textarea{max-width:100%;min-width:0;white-space:pre;overflow:auto}
+.empty{overflow-wrap:anywhere}
+@media(max-width:1200px){
+  .home-hero,.subjects,.workspace,footer{padding-left:24px;padding-right:24px}
+}
+@media(max-width:900px){
+  .code-grid{grid-template-columns:minmax(0,1fr)}
+  .exam-layout,.editor-grid{grid-template-columns:minmax(0,1fr)}
+  /* 참고 그림이 문제 위를 덮거나 작은 높이에 갇히지 않도록 합니다. */
+  .exam-reference{position:static;max-height:none;overflow:visible;box-shadow:none}
+  .exam-reference>.reference-head{position:static;padding:0}
+  .exam-reference .tree-scroll{overflow-x:auto}
+  .exam-reference .search-tree{min-width:460px;max-height:none;width:100%;max-width:680px}
+  .exam-reference .weighted-tree{min-width:690px;max-width:none}
+  .exam-reference #reference-body>.rules{display:block}
+  .exam-reference .table-scroll td,.exam-reference .table-scroll th{font-size:14px}
+}
+@media(max-width:800px){
+  .workspace-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .tabs,.exam-mode .tabs,.editor-mode .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .tabs button,.exam-mode .tabs button,.editor-mode .tabs button{
+    width:100%;min-width:0;min-height:44px;padding:10px 5px;font-size:15px;
+    white-space:normal;overflow-wrap:anywhere;line-height:1.5;
+  }
+  .tabs button span{display:none}
+  .unit-label{flex-direction:column;align-items:stretch;gap:8px}
+  .unit-label select{width:100%;margin-left:0;padding:10px;font-size:16px}
+  .course-head{gap:12px}
+  .course-head>div:first-child{min-width:0}
+  .course-icon{flex-shrink:0;width:56px;height:56px;border-radius:12px}
+  .course-icon .archive-mark{width:36px;height:36px}
+  .course-head h1{font-size:30px;line-height:1.35}
+  .exam-bar{gap:12px;flex-wrap:wrap;align-items:flex-start}
+  .exam-bar>div{min-width:0;flex:1 1 200px}
+  .exam-bar>.outline{flex-shrink:0}
+  .code-label{flex-wrap:wrap;gap:4px}
+  .editor-unit label{min-width:0;max-width:100%}
+}
+@media(max-width:600px){
+  .topbar{
+    height:auto;min-height:68px;padding:12px 14px;gap:10px;flex-wrap:wrap;
+    padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right));
+  }
+  .brand{min-width:0;font-size:20px;letter-spacing:0;gap:6px}
+  .brand small{display:none}
+  .developer-link{min-height:40px;font-size:13px;padding:8px 10px}
+  .home-hero,.subjects,.workspace,footer{
+    padding-left:max(14px,env(safe-area-inset-left));
+    padding-right:max(14px,env(safe-area-inset-right));
+  }
+  .home-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:28px;padding-bottom:28px}
+  .home-hero h1{font-size:34px}
+  .home-hero p{font-size:17px}
+  .cradle-widget{width:100%;max-width:420px;justify-self:center}
+  .cradle-help{margin-top:0;gap:8px;text-align:center}
+  .subject-grid{grid-template-columns:minmax(0,1fr)}
+  .subject-card{padding:18px;min-height:190px}
+  .workspace{padding-top:22px}
+  .back{margin-bottom:22px;min-height:40px}
+  .tabs,.exam-mode .tabs,.editor-mode .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs button,.exam-mode .tabs button,.editor-mode .tabs button{font-size:15px;padding:11px 7px}
+  .notice{margin:20px 0;padding:12px 14px;font-size:15px}
+  .lesson,.memory-card,.question{padding:16px 13px}
+  .lesson h3{font-size:19px;line-height:1.5}
+  .lesson-body{font-size:17px}
+  .lesson-top{gap:8px}
+  .lesson-index{gap:6px}
+  .lesson-index a{max-width:100%;overflow-wrap:anywhere;line-height:1.6}
+  .unit-intro{padding:16px 14px}
+  .unit-intro h3{line-height:1.5}
+  .unit-intro p,.content-heading p{font-size:16px}
+  .visual-box,.exam-reference{padding:12px 10px}
+  .graph-controls{justify-content:flex-start;gap:6px}
+  .graph-controls button{min-height:44px;padding:9px 10px}
+  .search-tree{min-width:460px}
+  .weighted-tree{min-width:690px}
+  .table-scroll th,.table-scroll td{min-width:100px;padding:9px;font-size:15px;overflow-wrap:anywhere}
+  .trace-state{padding:12px 10px;font-size:15px}
+  pre,.code-grid pre,.code-grid textarea{font-size:14px;line-height:1.75;padding:12px}
+  .memory-title{flex-wrap:wrap;gap:6px;letter-spacing:0}
+  .memory-text{font-size:17px;line-height:2.6;overflow-wrap:anywhere;white-space:pre-wrap}
+  .memory-text input,.memory-text select{margin:5px;max-width:calc(100% - 10px);font-size:16px}
+  .memory-bottom{gap:10px;align-items:flex-start}
+  .exam-intro{padding:28px 14px}
+  .exam-buttons{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr)}
+  .exam-buttons button{width:100%;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+  .question-title{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .question-title strong{min-width:0;font-size:17px;line-height:1.8}
+  .options label{padding:11px 9px;gap:7px;font-size:16px}
+  .options input[type=radio]{margin-top:5px}
+  .choice-content{min-width:0}
+  .answer:not(:empty){padding:14px 12px;margin-top:18px;font-size:15px}
+  .result{flex-wrap:wrap;gap:7px 14px;padding:14px}
+  .empty{padding:40px 14px}
+  .editor-help{padding:16px 14px}
+  .editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .editor-actions button{width:100%;min-height:44px;overflow-wrap:anywhere}
+  .editor-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .editor-tabs button{min-height:44px}
+  .editor-list{max-height:210px;grid-template-columns:repeat(2,minmax(0,1fr));padding-right:0}
+  .editor-unit{align-items:stretch}
+  .editor-unit label{display:flex;flex-direction:column;width:100%;gap:8px}
+  .editor-unit select{margin:0;width:100%}
+  .editor-meta{padding:12px;gap:12px}
+  .editor-meta .ed-field{min-width:0;flex-basis:100%}
+  .ed-check{align-items:flex-start;overflow-wrap:anywhere}
+  .ed-block,.ed-choice,#editor-detail{padding:12px}
+  .rich-body{padding:12px;font-size:16px}
+  .jug-pair{gap:35px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .subject-card,.jug>[data-fill]{transition:none}
+}
