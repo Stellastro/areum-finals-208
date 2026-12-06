@@ -1,6 +1,6 @@
 // 프라하 과목 자료
 window.COURSES["ai-basics"] = {
-  "notice": "현재 학습 범위: 0. 코딩의 기초 · 1. 탐색 — 기초 · 2. 탐색 — 코드와 시각화",
+  "notice": "현재 학습 범위: 0. 코딩의 기초 · 1. 탐색 — 기초 · 2. 탐색 — 코드와 시각화 · 3. 기계학습 ① 데이터프레임",
   "units": [
     {
       "id": "coding",
@@ -2092,6 +2092,656 @@ window.COURSES["ai-basics"] = {
           ]
         }
       ]
+    },
+    {
+      "id": "ml-pandas",
+      "title": "3. 기계학습 ① — 판다스 데이터프레임",
+      "description": "기계학습 1장 · CSV, 표의 구조, 선택·필터링·통계·삭제",
+      "lessons": [
+        {
+          "title": "CSV부터 보기 · 표를 글자로 저장한 파일",
+          "body": "CSV는 Comma-Separated Values의 줄임말로, 표의 값을 쉼표로 구분해 저장한 텍스트 파일입니다. 이 예제는 한 줄이 한 학생이고, 첫 줄은 열 이름입니다. 엑셀에서 열 수 있지만 .xlsx와 같은 엑셀 통합 문서 형식은 아닙니다.\n\n번호,이름,학년,국어,수학\n101,가람,2,80,70\n102,나래,2,90,80\n103,다온,1,70,90\n104,라온,2,100,60\n105,마루,1,60,100\n106,보라,2,95,80",
+          "type": "concept",
+          "bullets": [
+            "예제에는 첫 줄을 제외한 데이터가 6줄 있습니다. CSV의 첫 줄을 열 이름으로 삼는 것이 일반적이지만, 모든 CSV에 반드시 제목 줄이 있는 것은 아닙니다.",
+            "값 자체에 쉼표가 들어가면 보통 큰따옴표로 감싸 구분합니다. 여기서는 그런 값이 없는 간단한 CSV를 씁니다."
+          ]
+        },
+        {
+          "title": "데이터프레임이란? · 행과 열이 있는 2차원 표",
+          "body": "pandas는 Python에서 표 형태의 데이터를 다루는 라이브러리입니다. DataFrame은 행과 열로 구성된 2차원 자료구조입니다. 학생 1명의 기록은 한 행, 이름·학년·과목 점수처럼 같은 종류의 항목은 한 열에 모읍니다.",
+          "type": "concept",
+          "bullets": [
+            "열 이름(columns)은 이름·학년·국어·수학입니다. 행 이름(index)은 101~106입니다.",
+            "index는 행을 식별하는 이름입니다. 지정하지 않으면 보통 0부터 시작하는 정수 인덱스가 만들어집니다.",
+            "이번 표의 101은 첫 행의 이름입니다. 첫 행의 위치 번호는 0입니다. 행 이름과 위치는 같은 개념이 아닙니다.",
+            "한 열을 뽑으면 보통 1차원 Series가 됩니다. 여러 열을 뽑으면 2차원 DataFrame이 됩니다."
+          ]
+        },
+        {
+          "title": "이 단원 전체에서 사용할 표",
+          "body": "맨 왼쪽 번호는 행 이름(index)입니다. 데이터 열은 이름·학년·국어·수학의 4개이며, index 자체는 열 개수에 넣지 않습니다. 뒤의 예시와 시험은 모두 이 표를 기준으로 합니다.",
+          "type": "table",
+          "columns": [
+            "index",
+            "이름",
+            "학년",
+            "국어",
+            "수학"
+          ],
+          "rows": [
+            [
+              "101",
+              "가람",
+              "2",
+              "80",
+              "70"
+            ],
+            [
+              "102",
+              "나래",
+              "2",
+              "90",
+              "80"
+            ],
+            [
+              "103",
+              "다온",
+              "1",
+              "70",
+              "90"
+            ],
+            [
+              "104",
+              "라온",
+              "2",
+              "100",
+              "60"
+            ],
+            [
+              "105",
+              "마루",
+              "1",
+              "60",
+              "100"
+            ],
+            [
+              "106",
+              "보라",
+              "2",
+              "95",
+              "80"
+            ]
+          ]
+        },
+        {
+          "title": "같은 표를 직접 만들기",
+          "body": "pandas를 pd라는 이름으로 불러오고 pd.DataFrame으로 표를 만듭니다. 딕셔너리의 키는 열 이름, 각 리스트는 해당 열의 값입니다. 모든 열의 리스트 길이는 같아야 합니다. index로 행 이름을 지정합니다.",
+          "type": "code",
+          "code": "import pandas as pd\n\ndata = {\n    '이름': ['가람', '나래', '다온', '라온', '마루', '보라'],\n    '학년': [2, 2, 1, 2, 1, 2],\n    '국어': [80, 90, 70, 100, 60, 95],\n    '수학': [70, 80, 90, 60, 100, 80]\n}\ndf = pd.DataFrame(data, index=[101, 102, 103, 104, 105, 106])\nprint(df)",
+          "bullets": [
+            "pandas가 설치되지 않았다면 Jupyter 셀에서 %pip install pandas를 한 번 실행하세요.",
+            "이 단원의 코드는 Python/Jupyter에서 실행합니다. 사이트의 따라 쓰기 칸은 실행 기능이 없습니다.",
+            "뒤의 예시는 이 셀에서 만든 원래 df를 기준으로 합니다. drop 결과도 다른 변수에 담아 원래 표를 유지합니다."
+          ]
+        },
+        {
+          "title": "CSV를 읽어 같은 표 만들기",
+          "body": "pd.read_csv는 CSV를 읽어 DataFrame으로 만듭니다. 예제 파일은 저장소의 examples/pandas/students.csv에 있습니다. 이 파일을 Python이나 Jupyter의 작업 폴더에 students.csv라는 이름으로 두면 아래 코드를 실행할 수 있습니다. index_col='번호'는 번호 열을 행 이름으로 쓰라는 뜻입니다.",
+          "type": "code",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('students.csv', index_col='번호')\nprint(df)",
+          "bullets": [
+            "파일 경로는 현재 작업 폴더를 기준으로 찾습니다. 파일이 다른 폴더에 있으면 그 경로를 적어야 합니다.",
+            "index_col을 생략하면 번호도 일반 데이터 열로 남고, 별도 인덱스 0~5가 생깁니다.",
+            "이 예제 CSV는 UTF-8입니다. 읽은 표의 값·행 이름·열 이름은 직접 만든 표와 같으며, CSV에서 가져온 index에는 번호라는 이름도 붙습니다."
+          ],
+          "bodyHtml": "<p>pd.read_csv는 CSV를 읽어 DataFrame으로 만듭니다. 예제 파일은 저장소의 examples/pandas/students.csv에 있습니다. 이 파일을 Python이나 Jupyter의 작업 폴더에 students.csv라는 이름으로 두면 아래 코드를 실행할 수 있습니다. index_col='번호'는 번호 열을 행 이름으로 쓰라는 뜻입니다.</p><p><a href=\"https://github.com/Stellastro/areum-finals-208/blob/main/examples/pandas/students.csv\">실습용 students.csv 보기</a></p>"
+        },
+        {
+          "title": "표의 크기와 앞뒤 확인 · shape, head, tail",
+          "body": "df.shape는 (행 개수, 열 개수)입니다. df.head(n)은 위에서 n행, df.tail(n)은 아래에서 n행을 가져옵니다. n을 생략하면 기본값은 5입니다. 실제 행이 그보다 적으면 있는 행만 가져옵니다.",
+          "type": "code",
+          "code": "print(df.shape)          # (6, 4) — shape 뒤에는 ()를 붙이지 않음\nprint(df.head(2))        # index 101, 102\nprint(df.tail(2))        # index 105, 106\nprint(df.head())         # index 101~105, 처음 5행\nprint(df.tail())         # index 102~106, 마지막 5행",
+          "bullets": [
+            "head·tail은 현재 행 순서의 앞뒤를 봅니다. 큰 점수·작은 점수를 자동으로 고르거나 정렬하지 않습니다.",
+            "결과의 인덱스를 자동으로 0부터 다시 매기지 않습니다.",
+            "df.columns는 열 이름, df.index는 행 이름을 확인할 때 사용합니다."
+          ]
+        },
+        {
+          "title": "열 이름으로 한 열·여러 열 뽑기",
+          "body": "df['국어']는 국어 열 하나를 Series로 꺼냅니다. 여러 열은 열 이름의 리스트를 대괄호 안에 넣습니다. df[['이름', '국어']]에서 바깥 대괄호는 선택, 안쪽 대괄호는 열 이름 목록입니다.",
+          "type": "code",
+          "code": "print(df['국어'])                # Series\nprint(df[['이름', '국어']])      # DataFrame, 지정한 순서의 두 열\nprint(df[['국어']])              # DataFrame, 한 열인 표 형태 유지",
+          "bullets": [
+            "여러 열을 뽑을 때 df['이름', '국어']처럼 쓰지 않습니다. 리스트를 넣어 df[['이름', '국어']]로 씁니다.",
+            "df[['수학', '국어']]라고 쓰면 결과의 열 순서도 수학 → 국어가 됩니다."
+          ]
+        },
+        {
+          "title": "loc · 행 이름과 열 이름으로 선택",
+          "body": "df.loc[행, 열]에서 행과 열은 이름(label)으로 지정합니다. 열 부분을 생략하면 해당 행의 모든 열을 가져옵니다. loc 뒤에는 함수 호출 소괄호가 아니라 선택 대괄호를 씁니다.",
+          "type": "code",
+          "code": "print(df.loc[102])                         # 행 이름 102인 학생 나래\nprint(df.loc[102, '국어'])                 # 90, 값 하나\nprint(df.loc[[101, 104], ['이름', '국어']]) # 두 행·두 열\nprint(df.loc[:, ['국어', '수학']])         # 모든 행, 두 열",
+          "bullets": [
+            ":는 해당 축 전체를 뜻합니다. 쉼표 앞은 행, 뒤는 열입니다.",
+            "이 표에는 행 이름 0이 없으므로 df.loc[0]은 첫 행을 뜻하지 않으며 KeyError가 납니다.",
+            "정수라도 loc에 넣으면 위치가 아니라 행 이름으로 해석합니다."
+          ]
+        },
+        {
+          "title": "iloc · 0부터 세는 위치로 선택",
+          "body": "df.iloc[행 위치, 열 위치]는 이름 대신 위치 번호를 씁니다. 첫 행과 첫 열의 위치는 0입니다. 열 위치는 이름=0, 학년=1, 국어=2, 수학=3입니다.",
+          "type": "code",
+          "code": "print(df.iloc[0])              # 첫 행, 행 이름은 101\nprint(df.iloc[1, 2])           # 둘째 행·셋째 열 → 나래의 국어 90\nprint(df.iloc[[0, 3], [0, 2]]) # 첫째·넷째 행의 이름·국어\nprint(df.iloc[-1])             # 마지막 행, 보라",
+          "bullets": [
+            "iloc[1, 2]는 1번 학생의 2번 과목이라는 뜻이 아닙니다. 두 번째 행과 세 번째 열을 고르는 것입니다.",
+            "df.iloc[101]은 행 이름 101을 찾는 코드가 아닙니다. 102번째 행 위치를 찾으므로 이 6행 표에서는 범위를 벗어납니다."
+          ]
+        },
+        {
+          "title": "loc와 iloc의 범위 선택 · 끝을 포함하는가?",
+          "body": "이 예제처럼 인덱스가 101~106 순서로 정렬되어 있을 때 loc[102:104]는 이름 102부터 104까지 끝 이름도 포함합니다. iloc[1:4]는 위치 1부터 3까지이며 끝 위치 4는 포함하지 않습니다. 아래 두 결과는 같습니다.",
+          "type": "code",
+          "code": "print(df.loc[102:104, ['국어', '수학']])\nprint(df.iloc[1:4, 2:4])\n# 둘 다 index 102, 103, 104의 국어·수학을 반환",
+          "bullets": [
+            "loc의 이름 범위는 일반적으로 현재 인덱스의 순서를 따라 선택합니다. 이름이 크다고 해서 항상 아래쪽 위치인 것은 아닙니다.",
+            "iloc의 범위는 Python 리스트 슬라이싱처럼 시작 포함·끝 제외입니다."
+          ]
+        },
+        {
+          "title": "조건으로 행 고르기 · True인 행만 남기기",
+          "body": "df['국어'] >= 80은 각 행의 국어 점수가 80 이상인지 비교해 True·False 목록을 만듭니다. 이것을 df[...]에 넣으면 True인 행만 남습니다. 열의 값을 조건으로 사용하지만, 이 코드가 고르는 대상은 행입니다.",
+          "type": "code",
+          "code": "condition = df['국어'] >= 80\nprint(condition)\n# 101: True, 102: True, 103: False, 104: True, 105: False, 106: True\n\nprint(df[condition])\nprint(df[df['국어'] >= 80])     # 위와 같은 결과",
+          "bullets": [
+            "결과의 행 이름은 101, 102, 104, 106입니다. 모든 열은 그대로 남습니다.",
+            "df['국어'] >= 80은 조건을 계산하는 단계이고 df[df['국어'] >= 80]은 그 조건으로 표를 고르는 단계입니다."
+          ]
+        },
+        {
+          "title": "조건에 맞는 행에서 필요한 열만 출력",
+          "body": "loc의 행 자리에 조건을 넣고 열 자리에 필요한 이름을 넣으면 행 필터링과 열 선택을 함께 할 수 있습니다. 조건이 여러 개면 각 조건을 괄호로 묶고 &는 그리고, |는 또는으로 연결합니다.",
+          "type": "code",
+          "code": "print(df.loc[df['국어'] >= 80, ['이름', '국어']])\n\nprint(df.loc[(df['국어'] >= 80) & (df['수학'] >= 80), ['이름', '국어', '수학']])\n# 두 점수 모두 80 이상: 나래, 보라\n\nprint(df.loc[(df['국어'] >= 90) | (df['수학'] >= 90), ['이름']])\n# 두 점수 중 하나 이상 90 이상인 학생",
+          "bullets": [
+            "이런 pandas 조건 목록끼리 연결할 때 Python의 and·or 대신 &·|를 씁니다.",
+            "각 비교식을 괄호로 묶으세요. 예: (df['국어'] >= 80) & (df['수학'] >= 80)"
+          ]
+        },
+        {
+          "title": "열 이름의 조건으로 열 자체 고르기",
+          "body": "앞에서는 점수 조건으로 행을 골랐습니다. 이번에는 열 이름이 이름이 아닌 열을 고릅니다. loc의 쉼표 뒤에 열 조건을 넣습니다. 행 조건과 열 조건은 어느 자리에 넣는지로 구분합니다.",
+          "type": "code",
+          "code": "print(df.columns != '이름')\n# 열 이름 순서대로 False, True, True, True\n\nprint(df.loc[:, df.columns != '이름'])\n# 모든 행에서 학년·국어·수학 열만 남김",
+          "bullets": [
+            "df.loc[행 조건, 열 목록 또는 열 조건]으로 읽으면 됩니다.",
+            "열 값을 기준으로 학생을 고르는 조건과 열 이름 자체를 기준으로 열을 고르는 조건은 다릅니다."
+          ]
+        },
+        {
+          "title": "평균·중앙값·최솟값·최댓값",
+          "body": "숫자 열 하나에 mean·median·min·max를 호출하면 각각 평균·중앙값·최솟값·최댓값을 구합니다. 중앙값은 값을 정렬했을 때 가운데에 있는 값이며, 자료 수가 짝수면 가운데 두 값의 평균입니다.",
+          "type": "code",
+          "code": "print(df['국어'].mean())      # 82.5\nprint(df['국어'].median())    # 85.0\nprint(df['국어'].min())       # 60\nprint(df['국어'].max())       # 100",
+          "bullets": [
+            "국어 점수를 정렬하면 60, 70, 80, 90, 95, 100입니다. 가운데 두 값 80·90의 평균이므로 중앙값은 85입니다.",
+            "평균과 중앙값은 서로 다른 값입니다. 평균은 모든 값의 합을 개수로 나눈 것입니다.",
+            "계산할 숫자 열을 먼저 선택하세요. 이름 같은 문자열 열까지 섞인 표 전체에 mean()을 호출하면 오류가 날 수 있습니다."
+          ]
+        },
+        {
+          "title": "여러 열의 통계와 axis의 뜻",
+          "body": "국어·수학을 함께 선택한 뒤 mean()을 호출하면 열마다 평균을 냅니다. axis=0은 행 방향을 따라 값을 모아 각 열의 결과를, axis=1은 열 방향을 따라 값을 모아 각 행의 결과를 구합니다.",
+          "type": "code",
+          "code": "print(df[['국어', '수학']].mean())       # 기본 axis=0: 국어 82.5, 수학 80.0\nprint(df[['국어', '수학']].mean(axis=1)) # 학생별 두 과목 평균\n# index 101 → (80 + 70) / 2 = 75.0\n# index 106 → (95 + 80) / 2 = 87.5",
+          "bullets": [
+            "축 번호만 외우기보다 무엇을 계산하고 결과에 어떤 이름이 남는지 보세요.",
+            "열별 평균의 결과에는 국어·수학이라는 열 이름이, 행별 평균의 결과에는 101~106이라는 행 이름이 남습니다."
+          ]
+        },
+        {
+          "title": "열 삭제 · drop과 원본의 관계",
+          "body": "drop(columns=[...])은 지정한 이름의 열을 없앤 새 표를 반환합니다. 기본 설정에서는 df 자체가 바뀌지 않습니다. 결과를 다른 변수에 담거나 df에 다시 대입해야 삭제 결과가 남습니다.",
+          "type": "code",
+          "code": "without_grade = df.drop(columns=['학년'])\nprint(without_grade)               # 이름·국어·수학 3개 열\nprint(df.shape)                    # 원래 df는 여전히 (6, 4)\n\nonly_name = df.drop(columns=['학년', '국어', '수학'])\nprint(only_name)                   # 이름 열만 남음\n\nsame = df.drop('학년', axis=1)     # columns=['학년']과 같은 결과\nwithout_first = df.drop(index=101) # 행 이름 101인 행 삭제",
+          "bullets": [
+            "원래 변수에 반영하려면 df = df.drop(columns=['학년'])처럼 다시 대입합니다. 뒤 예시는 원래 df가 필요하므로 여기서는 실행하지 않습니다.",
+            "drop의 axis=1은 열 이름에서 삭제 대상을 찾는 뜻입니다. 기본 axis=0은 행 이름에서 찾습니다.",
+            "df.drop('국어')만 쓰면 국어라는 행 이름을 찾습니다. 이 표에는 그런 행 이름이 없어 오류가 납니다."
+          ]
+        },
+        {
+          "title": "핵심 코드 한눈에 보기",
+          "body": "df는 이 단원의 원래 6행·4열 표입니다.",
+          "type": "table",
+          "columns": [
+            "하고 싶은 일",
+            "코드",
+            "결과의 기준"
+          ],
+          "rows": [
+            [
+              "CSV 읽기",
+              "pd.read_csv('students.csv', index_col='번호')",
+              "번호를 행 이름으로 사용"
+            ],
+            [
+              "앞·뒤 확인",
+              "df.head(2) / df.tail(2)",
+              "현재 순서의 처음·마지막 2행"
+            ],
+            [
+              "열 하나",
+              "df['국어']",
+              "국어 Series"
+            ],
+            [
+              "여러 열",
+              "df[['이름', '국어']]",
+              "두 열 DataFrame"
+            ],
+            [
+              "이름으로 한 값",
+              "df.loc[102, '국어']",
+              "행 이름 102, 열 이름 국어"
+            ],
+            [
+              "위치로 한 값",
+              "df.iloc[1, 2]",
+              "행 위치 1, 열 위치 2"
+            ],
+            [
+              "조건으로 행 선택",
+              "df[df['국어'] >= 80]",
+              "조건이 True인 행"
+            ],
+            [
+              "조건 행 + 필요한 열",
+              "df.loc[df['국어'] >= 80, ['이름']]",
+              "국어 80 이상 학생의 이름"
+            ],
+            [
+              "열 이름 조건",
+              "df.loc[:, df.columns != '이름']",
+              "이름 이외의 열"
+            ],
+            [
+              "통계",
+              "df['국어'].mean() / median() / min() / max()",
+              "평균·중앙값·최소·최대"
+            ],
+            [
+              "열 삭제",
+              "df.drop(columns=['학년'])",
+              "학년 열을 뺀 새 표"
+            ]
+          ]
+        },
+        {
+          "title": "직접 해 보기 · 선택 → 필터링 → 통계",
+          "body": "원래 df에서 두 과목 모두 80 이상인 학생의 이름과 점수를 고른 뒤, 그 학생들의 국어 평균을 구해 봅니다. 과정마다 결과를 출력하면 어떤 표가 만들어지는지 확인할 수 있습니다.",
+          "type": "code",
+          "code": "selected = df.loc[(df['국어'] >= 80) & (df['수학'] >= 80), ['이름', '국어', '수학']]\nprint(selected)\n# 102 나래: 국어 90, 수학 80\n# 106 보라: 국어 95, 수학 80\n\nprint(selected['국어'].mean())  # 92.5\nprint(selected.head(1))         # 나래 행\nprint(selected.drop(columns=['수학']))",
+          "bullets": [
+            "기계학습에서는 이렇게 필요한 자료를 읽고, 선택하고, 요약하는 준비 작업이 자주 필요합니다. 이번 장에서는 표를 다루는 기초만 익힙니다."
+          ]
+        }
+      ],
+      "memory": [
+        {
+          "parts": [
+            "CSV를 읽는 pandas 함수는 pd.",
+            {
+              "answer": "read_csv",
+              "type": "text"
+            },
+            "(...)입니다."
+          ],
+          "explanation": "CSV 텍스트를 읽어 DataFrame으로 만듭니다."
+        },
+        {
+          "parts": [
+            "표의 행 이름은 ",
+            {
+              "answer": "index",
+              "type": "text"
+            },
+            "라고 합니다."
+          ],
+          "explanation": "열 이름은 columns입니다. 행 이름과 위치 번호는 구분합니다."
+        },
+        {
+          "parts": [
+            "여러 열은 df[",
+            {
+              "answer": "['이름', '국어']",
+              "type": "text",
+              "accept": [
+                "[\"이름\", \"국어\"]"
+              ]
+            },
+            "]처럼 열 이름의 리스트를 넣어 고릅니다."
+          ],
+          "explanation": "바깥 []는 선택, 안쪽 []는 열 이름 목록입니다."
+        },
+        {
+          "parts": [
+            "행·열의 이름으로 고를 때는 df.",
+            {
+              "answer": "loc",
+              "type": "text"
+            },
+            "[행, 열]을 씁니다."
+          ],
+          "explanation": "loc는 label 기준이며 정수도 이름으로 해석합니다."
+        },
+        {
+          "parts": [
+            "0부터 시작하는 행·열 위치로 고를 때는 df.",
+            {
+              "answer": "iloc",
+              "type": "text"
+            },
+            "[행 위치, 열 위치]를 씁니다."
+          ],
+          "explanation": "iloc는 integer position 기준입니다."
+        },
+        {
+          "parts": [
+            "iloc[1:4]는 끝 위치 4를 ",
+            {
+              "answer": "포함하지 않는다",
+              "type": "text"
+            },
+            "는 규칙을 따릅니다."
+          ],
+          "explanation": "위치 1, 2, 3을 고릅니다. loc의 이름 범위는 끝 이름을 포함합니다."
+        },
+        {
+          "parts": [
+            "두 pandas 조건을 그리고로 연결하는 기호는 ",
+            {
+              "answer": "&",
+              "type": "text"
+            },
+            "입니다."
+          ],
+          "explanation": "각 비교식은 괄호로 묶습니다. 또는은 |입니다."
+        },
+        {
+          "parts": [
+            "평균은 mean(), 중앙값은 ",
+            {
+              "answer": "median",
+              "type": "text"
+            },
+            "()으로 구합니다."
+          ],
+          "explanation": "정렬한 국어 점수의 가운데 두 값은 80·90이므로 중앙값은 85입니다."
+        },
+        {
+          "parts": [
+            "학년 열을 삭제한 새 표는 df.drop(",
+            {
+              "answer": "columns=['학년']",
+              "type": "text",
+              "accept": [
+                "columns=[\"학년\"]"
+              ]
+            },
+            ")으로 만듭니다."
+          ],
+          "explanation": "기본 설정에서는 원래 df가 바뀌지 않으므로 결과를 변수에 담습니다."
+        },
+        {
+          "parts": [
+            "표의 처음 n행은 head(n), 마지막 n행은 ",
+            {
+              "answer": "tail",
+              "type": "text"
+            },
+            "(n)으로 봅니다."
+          ],
+          "explanation": "n 생략 시 기본 5행이며 원래 행 순서를 따릅니다."
+        }
+      ],
+      "questions": [
+        {
+          "id": "pandas-1",
+          "question": "CSV 파일에 대한 설명으로 옳은 것은?",
+          "choices": [
+            "표의 값을 쉼표로 구분해 저장할 수 있는 텍스트 파일이다",
+            "모든 CSV는 반드시 .xlsx와 같은 엑셀 통합 문서다",
+            "CSV는 그림 파일이므로 텍스트로 열 수 없다",
+            "CSV에는 숫자만 넣을 수 있다",
+            "CSV에는 언제나 첫 줄 제목이 있어야 하며 예외가 없다"
+          ],
+          "answer": 0,
+          "explanation": "CSV는 쉼표로 값을 구분하는 텍스트 형식입니다. 제목 줄이 없는 CSV도 있습니다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "pandas-2",
+          "question": "표에 학생 6명과 이름·학년·국어·수학 4개 열이 있고, 별도 index는 101~106이다. df.shape는?",
+          "choices": [
+            "(101, 106)",
+            "(6, 4)",
+            "(6, 5)",
+            "(4, 6)",
+            "(7, 4)"
+          ],
+          "answer": 1,
+          "explanation": "shape는 (행 수, 열 수)입니다. 별도 인덱스는 데이터 열 개수에 포함하지 않습니다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "pandas-3",
+          "question": "이름과 국어 열을 이 순서로 고르는 코드는?",
+          "choices": [
+            "df.iloc['이름', '국어']",
+            "df[['국어', '이름']]",
+            "df[['이름', '국어']]",
+            "df['이름', '국어']",
+            "df.loc['이름', '국어']"
+          ],
+          "answer": 2,
+          "explanation": "열 이름 목록을 바깥 대괄호 안에 넣습니다. 마지막 보기는 열 순서가 반대입니다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "pandas-4",
+          "question": "df['국어']와 df[['국어']]의 일반적인 결과 형태는?",
+          "choices": [
+            "각각 DataFrame과 Series다",
+            "첫 번째는 항상 오류다",
+            "두 번째는 열이 두 개인 표다",
+            "각각 Series와 DataFrame이다",
+            "둘 다 항상 Python 리스트다"
+          ],
+          "answer": 3,
+          "explanation": "문자열 하나로 선택하면 Series, 열 이름 리스트로 선택하면 한 열이어도 DataFrame입니다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "pandas-5",
+          "question": "df의 행 이름이 [101, 102, 103, 104, 105, 106] 순서일 때, df.iloc[0]이 선택하는 것은?",
+          "choices": [
+            "행 이름 0인 행",
+            "행 이름 106인 마지막 행",
+            "첫 열 전체",
+            "행 이름 102인 둘째 행",
+            "행 이름 101인 첫 행"
+          ],
+          "answer": 4,
+          "explanation": "iloc는 위치로 고릅니다. 위치 0은 첫 행이며 이 표에서 행 이름은 101입니다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "pandas-6",
+          "question": "df는 6행이며 행 이름은 101~106이다. head(2)와 tail(2)의 행 이름은 순서대로?",
+          "choices": [
+            "[101, 102] / [105, 106]",
+            "[105, 106] / [101, 102]",
+            "[0, 1] / [4, 5]",
+            "[101, 102, 103] / [104, 105, 106]",
+            "[101, 106] / [102, 105]"
+          ],
+          "answer": 0,
+          "explanation": "현재 순서의 처음·마지막 두 행을 고르며 인덱스를 새로 매기지 않습니다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "pandas-7",
+          "question": "나래의 행 이름은 102이고 국어 점수는 90이다. 이름으로 이 값 하나를 고르는 코드는?",
+          "choices": [
+            "df.loc[1, 2]",
+            "df.loc[102, '국어']",
+            "df.iloc[102, '국어']",
+            "df.loc['국어', 102]",
+            "df[102, '국어']"
+          ],
+          "answer": 1,
+          "explanation": "loc[행 이름, 열 이름]으로 선택합니다. 정수 102도 위치가 아니라 행 이름입니다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "pandas-8",
+          "question": "열 순서가 이름·학년·국어·수학이고 둘째 행이 나래이다. df.iloc[1, 2]가 고르는 것은?",
+          "choices": [
+            "행 이름 1인 학생의 국어 값",
+            "국어 열 전체",
+            "나래의 국어 값",
+            "첫째 학생의 수학 값",
+            "나래의 학년 값"
+          ],
+          "answer": 2,
+          "explanation": "iloc의 행 위치 1은 둘째 행, 열 위치 2는 셋째 열인 국어입니다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "pandas-9",
+          "question": "행 이름이 101~106 오름차순일 때 df.loc[102:104, ['국어', '수학']]와 같은 결과를 고르는 코드는? 열 순서는 이름·학년·국어·수학이다.",
+          "choices": [
+            "df.iloc[102:104, 2:4]",
+            "df.iloc[2:4, 1:3]",
+            "df.iloc[0:4, 2:4]",
+            "df.iloc[1:4, 2:4]",
+            "df.iloc[1:3, 2:3]"
+          ],
+          "answer": 3,
+          "explanation": "loc는 끝 이름 104를 포함해 102·103·104를 고릅니다. iloc는 위치 1·2·3 및 열 위치 2·3을 골라야 합니다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "pandas-10",
+          "question": "국어 80점 이상인 학생의 이름과 국어 점수만 출력하는 코드는?",
+          "choices": [
+            "df.loc[:, df['국어'] >= 80]",
+            "df[['국어'] >= 80]",
+            "df.loc[df['국어'] >= 80, ['수학']]",
+            "df.iloc[df['국어'] >= 80, ['이름', '국어']]",
+            "df.loc[df['국어'] >= 80, ['이름', '국어']]"
+          ],
+          "answer": 4,
+          "explanation": "loc의 첫 자리에 행 조건, 둘째 자리에 열 이름 목록을 넣습니다. df['국어']>=80은 각 학생에 대한 행 조건입니다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "pandas-11",
+          "question": "국어·수학 모두 80 이상인 학생을 고르는 올바른 행 조건은?",
+          "choices": [
+            "(df['국어'] >= 80) & (df['수학'] >= 80)",
+            "(df['국어'] >= 80) | (df['수학'] >= 80)",
+            "(df['국어'] >= 80) and (df['수학'] >= 80)",
+            "df['국어' >= 80] & df['수학' >= 80]",
+            "df['국어'] + df['수학'] >= 80"
+          ],
+          "answer": 0,
+          "explanation": "모두 만족해야 하므로 &를 씁니다. 각 비교식은 괄호로 묶습니다. |는 하나 이상 만족하는 조건입니다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "pandas-12",
+          "question": "df.drop(columns=['학년'])을 호출만 하고 변수에 담지 않았다. 기본 설정에서 원래 df의 상태는?",
+          "choices": [
+            "df가 None으로 바뀐다",
+            "학년 열이 그대로 남아 있다",
+            "학년 열이 자동으로 영구 삭제된다",
+            "학년이라는 행이 삭제된다",
+            "모든 데이터가 삭제된다"
+          ],
+          "answer": 1,
+          "explanation": "drop은 기본적으로 삭제 결과인 새 표를 반환합니다. 원래 df를 바꾸려면 df=df.drop(...)처럼 결과를 다시 대입할 수 있습니다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "pandas-13",
+          "question": "국어 점수는 [80, 90, 70, 100, 60, 95]이다. mean(), median(), min(), max()의 결과가 이 순서로 옳은 것은?",
+          "choices": [
+            "82.5, 85, 100, 60",
+            "495, 85, 60, 100",
+            "82.5, 85, 60, 100",
+            "85, 82.5, 60, 100",
+            "82.5, 80, 60, 100"
+          ],
+          "answer": 2,
+          "explanation": "합계 495를 6으로 나누면 82.5입니다. 정렬한 값의 가운데 두 값 80·90의 평균이 중앙값 85입니다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "pandas-14",
+          "question": "첫 학생의 국어·수학 점수는 80·70이다. df[['국어', '수학']].mean(axis=1)의 첫 학생 결과는?",
+          "choices": [
+            "80.0",
+            "150",
+            "70.0",
+            "75.0",
+            "82.5"
+          ],
+          "answer": 3,
+          "explanation": "axis=1은 열 방향으로 값을 모아 각 행의 평균을 계산합니다. 첫 학생은 (80+70)/2=75입니다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "pandas-15",
+          "question": "열 순서가 이름·학년·국어·수학일 때 df.loc[:, df.columns != '이름']의 결과는?",
+          "choices": [
+            "이름이 이름이라는 글자가 아닌 학생들만",
+            "이름 열 하나만",
+            "첫째 행을 뺀 모든 행",
+            "이름 열을 원본 df에서 영구 삭제",
+            "모든 행의 학년·국어·수학 열"
+          ],
+          "answer": 4,
+          "explanation": "열 조건을 loc의 쉼표 뒤에 넣었으므로 열 이름이 이름이 아닌 열만 고릅니다. 선택 결과가 반환되며 원본 df는 바뀌지 않습니다.",
+          "difficulty": "상"
+        }
+      ],
+      "papers": [
+        {
+          "title": "판다스 데이터프레임",
+          "model": "",
+          "algorithm": "bfs",
+          "questionIds": [
+            "pandas-1",
+            "pandas-2",
+            "pandas-3",
+            "pandas-4",
+            "pandas-5",
+            "pandas-6",
+            "pandas-7",
+            "pandas-8",
+            "pandas-9",
+            "pandas-10",
+            "pandas-11",
+            "pandas-12",
+            "pandas-13",
+            "pandas-14",
+            "pandas-15"
+          ]
+        }
+      ]
     }
   ],
   "models": {
@@ -2310,6 +2960,46 @@ window.COURSES["ai-basics"] = {
     {
       "title": "Matplotlib 공식 문서 — legend",
       "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.legend.html"
+    },
+    {
+      "title": "pandas 공식 입문 — DataFrame과 Series",
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html"
+    },
+    {
+      "title": "pandas 공식 문서 — loc·iloc·조건 선택",
+      "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+    },
+    {
+      "title": "pandas 공식 문서 — read_csv",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"
+    },
+    {
+      "title": "pandas 공식 문서 — DataFrame.head",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html"
+    },
+    {
+      "title": "pandas 공식 문서 — DataFrame.tail",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.tail.html"
+    },
+    {
+      "title": "pandas 공식 문서 — DataFrame.drop",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html"
+    },
+    {
+      "title": "pandas 공식 문서 — DataFrame.mean",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.mean.html"
+    },
+    {
+      "title": "pandas 공식 문서 — DataFrame.median",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.median.html"
+    },
+    {
+      "title": "pandas 공식 문서 — DataFrame.min",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.min.html"
+    },
+    {
+      "title": "pandas 공식 문서 — DataFrame.max",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html"
     }
   ]
 };
