@@ -1,6 +1,6 @@
 // 프라하 과목 자료
 window.COURSES["ai-basics"] = {
-  "notice": "현재 학습 범위: 0. 코딩의 기초 · 1. 탐색 — 기초 · 2. 탐색 — 코드와 시각화 · 3. 기계학습 ① 데이터프레임",
+  "notice": "학습 범위: 코딩 기초 · 탐색 · 기계학습 1~3",
   "units": [
     {
       "id": "coding",
@@ -2095,7 +2095,7 @@ window.COURSES["ai-basics"] = {
     },
     {
       "id": "ml-pandas",
-      "title": "3. 기계학습 ① — 판다스 데이터프레임",
+      "title": "3. 기계학습 1 - 판다스 데이터프레임",
       "description": "기계학습 1장 · CSV, 표의 구조, 선택·필터링·통계·삭제",
       "lessons": [
         {
@@ -2742,6 +2742,1284 @@ window.COURSES["ai-basics"] = {
           ]
         }
       ]
+    },
+    {
+      "id": "ml-preparation",
+      "title": "3. 기계학습 2 - 기계 학습 준비하기",
+      "description": "기계학습의 방법 · 전처리 · 히트맵·산점도·막대그래프",
+      "lessons": [
+        {
+          "title": "기계학습 · 데이터에서 규칙을 학습하기",
+          "body": "기계학습은 데이터를 바탕으로 패턴이나 관계를 학습하고, 이를 새로운 데이터의 예측·판단 등에 사용하는 방법이다. 사람이 모든 경우의 규칙을 직접 작성하는 대신, 학습 알고리즘이 자료에 맞는 모델을 만든다. 예를 들어 공부시간과 점수의 자료를 이용해 새 학생의 점수를 예측할 수 있다.",
+          "type": "concept",
+          "bullets": [
+            "입력 특성(feature)은 예측에 사용하는 정보이고, 목표값(target)은 지도학습에서 예측하려는 정답이다. 보통 입력은 X, 목표는 y로 표현한다.",
+            "학습(fit)은 자료에서 모델의 규칙·계수를 정하는 과정, 예측(predict)은 학습한 모델에 새 입력을 넣어 결과를 구하는 과정이다.",
+            "학습 자료에만 잘 맞는 것과 새로운 자료에도 잘 맞는 것은 다르다. 별도로 남긴 자료로 일반화 성능을 평가한다."
+          ]
+        },
+        {
+          "title": "기계학습을 진행하는 방법",
+          "body": "기계학습의 작업 절차다. 지도·비지도·강화는 이 절차와 구별되는 학습 유형이다.",
+          "type": "table",
+          "columns": [
+            "단계",
+            "할 일"
+          ],
+          "rows": [
+            [
+              "문제 정의",
+              "무엇을 예측하거나 구분할지 정한다."
+            ],
+            [
+              "자료 수집·확인",
+              "행·열의 의미, 결측치, 값의 범위를 살핀다."
+            ],
+            [
+              "자료 분리",
+              "훈련 자료와 평가용 자료를 나눈다."
+            ],
+            [
+              "전처리",
+              "훈련 자료에서 구한 기준으로 결측치·이상치·크기를 처리한다."
+            ],
+            [
+              "모델 학습",
+              "훈련 자료를 모델에 전달한다."
+            ],
+            [
+              "평가·개선",
+              "별도 자료의 예측 결과를 지표로 평가하고 개선한다."
+            ]
+          ]
+        },
+        {
+          "title": "전처리 연습용 자료",
+          "body": "결측치 두 개와 공부시간 120이라는 큰 값이 들어 있는 12행 자료다. 전처리 연습을 위한 가상 자료이며, 이 표만으로 실제 성적 예측 성능을 판단하지 않는다.",
+          "type": "code",
+          "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    '학생번호': range(1, 13),\n    '공부시간': [1, 2, None, 4, 5, 6, 7, 8, 9, 10, 11, 120],\n    '출석률': [60, 65, 70, 75, None, 85, 88, 90, 92, 95, 97, 99],\n    '점수': [40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]\n})\nprint(df)",
+          "bullets": [
+            "pandas는 표의 확인·행 삭제·열 선택·사분위 계산을 맡는다. 결측치 대치와 정규화는 scikit-learn의 필요한 도구만 from ... import ...로 불러온다."
+          ]
+        },
+        {
+          "title": "결측치 찾기",
+          "body": "결측치는 기록되지 않았거나 확인할 수 없는 값이다. 숫자 열의 None은 pandas에서 보통 NaN으로 나타난다. 0은 실제 측정값일 수 있으므로 결측치와 같지 않다. isna()는 결측치 여부를 True·False로 반환한다.",
+          "type": "code",
+          "code": "print(df.isna())            # 결측치이면 True\nprint(df.isna().sum())      # 열별 결측치 수: 학생번호 0, 공부시간 1, 출석률 1, 점수 0\nprint(df.isna().sum(axis=1)) # 학생별 결측치 수",
+          "bullets": [
+            "isna().sum()은 기본 axis=0으로 행 방향의 True를 합해 열별 결측치 수를 구한다. axis=1은 열 방향으로 합해 각 행의 결측치 수를 구한다."
+          ]
+        },
+        {
+          "title": "결측치가 있는 행·열 삭제",
+          "body": "dropna는 결측치가 있는 행이나 열을 제외한 새 표를 반환한다. 기본 how='any'는 해당 행·열에 결측치가 하나라도 있으면 제외하는 기준이다.",
+          "type": "code",
+          "code": "rows_removed = df.dropna(axis=0)       # 결측치가 있는 행 삭제\ncolumns_removed = df.dropna(axis=1)    # 결측치가 있는 열 삭제\nprint(rows_removed.shape)             # (10, 4)\nprint(columns_removed.shape)          # (12, 2)\n\nscore_known = df.dropna(subset=['점수']) # 목표 점수가 있는 행만 선택",
+          "bullets": [
+            "axis=0은 행을, axis=1은 열을 삭제 대상으로 삼는다. subset은 결측치 여부를 검사할 열을 지정한다.",
+            "자료가 많이 사라지거나 특정 집단만 남을 수 있으므로 삭제 전후를 확인한다. 목표값 y가 없는 자료에 임의의 평균 정답을 만들어 지도학습을 진행하지 않는다.",
+            "여기서는 삭제 결과를 비교만 하고 원래 df를 유지한다. 이후 예제는 결측치 대치 방법으로 진행한다."
+          ]
+        },
+        {
+          "title": "필요한 속성 선택과 자료 분리",
+          "body": "점수를 예측할 입력으로 공부시간·출석률을 선택한다. 학생번호는 단순 식별자이므로 이 예제의 입력에서 제외하고, 목표인 점수도 X에 넣지 않는다. 먼저 자료를 나눠 평가용 데이터의 정보가 전처리 기준에 섞이지 않게 한다.",
+          "type": "code",
+          "code": "from sklearn.model_selection import train_test_split\n\nX = df[['공부시간', '출석률']]   # 입력 특성: 2차원 표\ny = df['점수']                 # 예측할 목표: 1차원\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=42\n)\nprint(X_train.shape, X_test.shape)    # (9, 2), (3, 2)",
+          "bullets": [
+            "test_size=0.25는 약 25%를 테스트용으로 남기는 설정이다. random_state=42는 같은 분리를 재현하기 위한 값이다.",
+            "변수를 받는 순서는 X_train, X_test, y_train, y_test다. 같은 학생의 X와 y는 함께 이동한다.",
+            "속성 선택은 문제의 의미와 훈련 자료를 바탕으로 한다. 테스트 성능을 반복 확인하며 속성을 고르면 테스트 정보가 선택 과정에 섞인다."
+          ]
+        },
+        {
+          "title": "평균으로 결측치 메우기",
+          "body": "SimpleImputer(strategy='mean')는 각 입력 열의 평균으로 그 열의 결측치를 대체한다. 평균은 결측치가 아닌 훈련 값으로 구한다.",
+          "type": "code",
+          "code": "from sklearn.impute import SimpleImputer\n\nmean_imputer = SimpleImputer(strategy='mean')\nmean_train = mean_imputer.fit_transform(X_train)\nmean_test = mean_imputer.transform(X_test)\nprint(mean_imputer.statistics_)  # 훈련 열별 평균: [20.125, 83.0]",
+          "bullets": [
+            "fit_transform은 훈련 자료에서 평균을 구하고 그 기준으로 변환한다. 테스트 자료에는 transform만 적용한다.",
+            "이 예제의 훈련 공부시간 평균은 큰 값 120의 영향을 받아 20.125다. 평균 대치가 항상 적절한 것은 아니다."
+          ]
+        },
+        {
+          "title": "중앙값으로 결측치 메우기",
+          "body": "strategy='median'은 열별 중앙값을 사용한다. 중앙값은 정렬한 자료의 가운데 값이므로 큰 이상치의 영향을 평균보다 덜 받는다. 이후 예제는 중앙값으로 대치한 결과를 사용한다.",
+          "type": "code",
+          "code": "from sklearn.impute import SimpleImputer\n\nimputer = SimpleImputer(strategy='median')\nX_train_filled = pd.DataFrame(\n    imputer.fit_transform(X_train), columns=X_train.columns, index=X_train.index\n)\nX_test_filled = pd.DataFrame(\n    imputer.transform(X_test), columns=X_test.columns, index=X_test.index\n)\nprint(imputer.statistics_)       # [6.5, 86.5]\nprint(X_train_filled.isna().sum()) # 각 열의 결측치 수 0",
+          "bullets": [
+            "SimpleImputer의 기본 반환값은 배열이다. DataFrame으로 감싸 원래 열 이름과 행 index를 유지한다.",
+            "테스트 자료의 중앙값을 따로 구하지 않는다. 훈련에서 학습한 같은 imputer를 재사용한다."
+          ]
+        },
+        {
+          "title": "이상치 보정 · 사분위 범위 IQR",
+          "body": "Q1은 25% 지점, Q3은 75% 지점의 값이고 IQR=Q3−Q1이다. 여기서는 Q1−1.5×IQR보다 작거나 Q3+1.5×IQR보다 큰 값을 이상치 후보로 본다. 경계 밖의 값을 하한·상한으로 바꾸는 클리핑 방법을 사용한다.",
+          "type": "code",
+          "code": "q1 = X_train_filled.quantile(0.25)\nq3 = X_train_filled.quantile(0.75)\niqr = q3 - q1\nlower = q1 - 1.5 * iqr\nupper = q3 + 1.5 * iqr\n\nX_train_fixed = X_train_filled.clip(lower=lower, upper=upper, axis=1)\nX_test_fixed = X_test_filled.clip(lower=lower, upper=upper, axis=1)\nprint(lower)\nprint(upper)\n# 공부시간: Q1=5, Q3=8, IQR=3, 경계 [0.5, 12.5]\n# 훈련 자료의 공부시간 120은 상한 12.5로 보정",
+          "bullets": [
+            "사분위와 경계값은 훈련 자료에서만 구한다. 테스트 자료에도 같은 경계를 적용한다.",
+            "clip의 axis=1은 lower·upper의 열별 경계값을 열 이름에 맞춰 적용한다는 뜻이다. 행을 삭제하는 작업은 아니다.",
+            "IQR 규칙은 이상치를 살피는 기준이다. 큰 값이 실제 중요한 사례일 수도 있으므로 무조건 오류로 간주하지 않는다. IQR=0인 열에는 이 규칙이 과도하게 적용될 수 있어 분포 확인이 필요하다."
+          ]
+        },
+        {
+          "title": "최대최소 정규화 · MinMaxScaler",
+          "body": "최대최소 정규화는 열별로 (값−훈련 최솟값)/(훈련 최댓값−훈련 최솟값)을 계산해 크기를 맞춘다. 기본 범위는 0~1이다. 서로 다른 단위가 거리 계산을 지배하는 일을 줄일 수 있다.",
+          "type": "code",
+          "code": "from sklearn.preprocessing import MinMaxScaler\n\nscaler = MinMaxScaler()\nX_train_scaled = pd.DataFrame(\n    scaler.fit_transform(X_train_fixed), columns=X_train.columns, index=X_train.index\n)\nX_test_scaled = pd.DataFrame(\n    scaler.transform(X_test_fixed), columns=X_test.columns, index=X_test.index\n)\nprint(X_train_scaled.min())  # 각 열 0\nprint(X_train_scaled.max())  # 각 열 1",
+          "bullets": [
+            "fit_transform은 훈련의 최솟값·최댓값을 학습하고 변환한다. 테스트에는 transform만 적용한다.",
+            "MinMaxScaler는 이상치를 제거하지 않는다. 큰 이상치가 남아 있으면 나머지 값이 좁은 구간에 몰릴 수 있다.",
+            "새 값이 훈련 최솟값·최댓값 범위를 벗어나면 변환 결과도 0~1 밖으로 나갈 수 있다. 모든 모델이 반드시 최대최소 정규화를 필요로 하는 것은 아니다."
+          ]
+        },
+        {
+          "title": "속성 자동 선택 · SelectKBest",
+          "body": "필요한 속성이 정해져 있으면 열 이름으로 선택한다. 여러 후보 중 통계적 기준으로 일부를 고를 때는 SelectKBest를 사용할 수 있다. f_regression은 각 특성과 연속 목표의 선형 연관성에 점수를 주며, k=1은 점수가 높은 특성 하나를 고르는 설정이다.",
+          "type": "code",
+          "code": "from sklearn.feature_selection import SelectKBest, f_regression\n\nselector = SelectKBest(score_func=f_regression, k=1)\nX_train_selected = selector.fit_transform(X_train_scaled, y_train)\nX_test_selected = selector.transform(X_test_scaled)\nselected_columns = X_train_scaled.columns[selector.get_support()]\nprint(selected_columns.tolist())  # ['출석률']\nprint(X_train_selected.shape, X_test_selected.shape)  # (9, 1), (3, 1)",
+          "bullets": [
+            "선택 기준도 X_train과 y_train으로만 학습한다. 테스트에는 같은 selector의 transform만 적용한다.",
+            "get_support()는 선택한 열을 True로 표시한다. 선택 결과가 원인·결과나 최적의 특성 조합을 보장하지는 않는다.",
+            "이 코드는 자동 선택 연습이다. 뒤의 그래프는 두 특성의 관계를 함께 보기 위해 X_train_fixed를 사용한다."
+          ]
+        },
+        {
+          "title": "전처리에서 지켜야 할 기준",
+          "body": "평가용 자료를 미리 들여다보고 기준을 정하는 것을 데이터 누출(data leakage)이라고 한다.",
+          "type": "table",
+          "columns": [
+            "작업",
+            "훈련 자료",
+            "테스트 자료"
+          ],
+          "rows": [
+            [
+              "결측치 대치",
+              "평균·중앙값 학습 후 변환",
+              "훈련 기준으로 변환"
+            ],
+            [
+              "IQR 보정",
+              "Q1·Q3·경계값 계산 후 보정",
+              "훈련 경계로 보정"
+            ],
+            [
+              "정규화",
+              "최소·최대 학습 후 변환",
+              "훈련 기준으로 변환"
+            ],
+            [
+              "속성 선택",
+              "문제 의미와 훈련 자료로 선택",
+              "선택된 같은 열 사용"
+            ]
+          ]
+        },
+        {
+          "title": "도식화 준비",
+          "body": "전처리한 훈련 입력에 목표 점수를 붙여 그래프용 표를 만든다. 이번 그래프는 값의 의미를 읽기 쉽게 정규화 전의 보정된 값을 사용한다.",
+          "type": "code",
+          "code": "import matplotlib.pyplot as plt\n\nplt.rcParams['font.family'] = 'Malgun Gothic'  # Windows 한글 글꼴\nplt.rcParams['axes.unicode_minus'] = False\nplot_df = X_train_fixed.copy()\nplot_df['점수'] = y_train  # 같은 index의 학생끼리 연결",
+          "bullets": [
+            "Windows의 한글 글꼴 예시다. 다른 환경에서는 설치된 한글 글꼴 이름을 사용한다. 그래프는 Matplotlib, 히트맵은 Seaborn의 heatmap만 불러온다."
+          ]
+        },
+        {
+          "title": "히트맵 · 수치를 색의 진하기로 보기",
+          "body": "히트맵은 표 형태의 수치를 색으로 나타낸다. 여기서는 corr()로 구한 피어슨 상관계수를 표시한다. annot=True는 각 칸에 수치를 적는 설정이다.",
+          "type": "code",
+          "code": "from seaborn import heatmap\n\nplt.figure(figsize=(6, 5))\nheatmap(plot_df.corr(), annot=True, fmt='.2f', cmap='Greys', vmin=-1, vmax=1)\nplt.title('훈련 자료의 상관계수')\nplt.tight_layout()\nplt.show()",
+          "bullets": [
+            "상관계수는 −1~1 범위의 선형 관계 지표다. 0 부근이라고 모든 관계가 없는 것은 아니며, 상관관계가 곧 인과관계는 아니다."
+          ]
+        },
+        {
+          "title": "히트맵 결과",
+          "body": "가상 훈련 자료의 공부시간·출석률·점수 사이 상관계수",
+          "type": "image",
+          "src": "./assets/ml-preparation/heatmap.png",
+          "alt": "히트맵 결과",
+          "caption": "가상 훈련 자료의 공부시간·출석률·점수 사이 상관계수"
+        },
+        {
+          "title": "산점도 · 두 수치의 관계 보기",
+          "body": "scatter는 한 관측값을 점 하나로 그린다. x축은 공부시간, y축은 점수이며 같은 행의 두 값을 한 점으로 나타낸다.",
+          "type": "code",
+          "code": "plt.figure(figsize=(6, 4))\nplt.scatter(plot_df['공부시간'], plot_df['점수'], color='black')\nplt.xlabel('공부시간')\nplt.ylabel('점수')\nplt.title('공부시간과 점수')\nplt.tight_layout()\nplt.show()"
+        },
+        {
+          "title": "산점도 결과",
+          "body": "이상치 보정 후 훈련 자료의 공부시간과 점수",
+          "type": "image",
+          "src": "./assets/ml-preparation/scatter.png",
+          "alt": "산점도 결과",
+          "caption": "이상치 보정 후 훈련 자료의 공부시간과 점수"
+        },
+        {
+          "title": "막대그래프 · 범주별 크기 비교",
+          "body": "bar는 범주별 개수나 요약값을 막대 높이로 비교한다. 여기서는 훈련 학생을 70점 미만·이상의 두 범주로 나누어 학생 수를 센다.",
+          "type": "code",
+          "code": "counts = [(y_train < 70).sum(), (y_train >= 70).sum()]\nplt.figure(figsize=(6, 4))\nplt.bar(['70점 미만', '70점 이상'], counts, color='gray')\nplt.xlabel('점수 구간')\nplt.ylabel('학생 수')\nplt.title('훈련 자료의 구간별 학생 수')\nplt.tight_layout()\nplt.show()",
+          "bullets": [
+            "막대그래프는 범주별 비교다. 연속 수치의 분포를 구간별로 나타내는 히스토그램과는 구별한다."
+          ]
+        },
+        {
+          "title": "막대그래프 결과",
+          "body": "훈련 자료 9명의 점수 구간별 학생 수",
+          "type": "image",
+          "src": "./assets/ml-preparation/bar.png",
+          "alt": "막대그래프 결과",
+          "caption": "훈련 자료 9명의 점수 구간별 학생 수"
+        },
+        {
+          "title": "전처리 코드 정리",
+          "body": "결측치 삭제·대치·보정은 서로 다른 작업이다.",
+          "type": "table",
+          "columns": [
+            "목적",
+            "도구·코드",
+            "핵심"
+          ],
+          "rows": [
+            [
+              "결측치 확인",
+              "df.isna().sum()",
+              "열별 결측치 수"
+            ],
+            [
+              "결측 행 삭제",
+              "df.dropna(axis=0)",
+              "해당 행을 제외한 새 표"
+            ],
+            [
+              "결측 열 삭제",
+              "df.dropna(axis=1)",
+              "해당 열을 제외한 새 표"
+            ],
+            [
+              "평균·중앙값 대치",
+              "SimpleImputer(strategy='mean' 또는 'median')",
+              "훈련 자료에서 기준 학습"
+            ],
+            [
+              "IQR 경계값 보정",
+              "quantile(0.25), quantile(0.75), clip(...)",
+              "훈련 경계로 값을 제한"
+            ],
+            [
+              "최대최소 정규화",
+              "MinMaxScaler()",
+              "훈련 기준으로 크기 변환"
+            ],
+            [
+              "속성 선택",
+              "df[['공부시간', '출석률']] / SelectKBest(...)",
+              "열 이름 선택 또는 훈련 자료로 기준 학습"
+            ]
+          ]
+        }
+      ],
+      "memory": [
+        {
+          "parts": [
+            "기계학습의 입력 특성은 보통 ",
+            {
+              "answer": "X",
+              "type": "text"
+            },
+            "로 나타낸다."
+          ],
+          "explanation": "지도학습의 목표값은 y다."
+        },
+        {
+          "parts": [
+            "결측치 여부는 df.",
+            {
+              "answer": "isna",
+              "type": "text"
+            },
+            "()로 확인한다."
+          ],
+          "explanation": "결측치인 위치는 True가 된다."
+        },
+        {
+          "parts": [
+            "결측 행을 제외하는 코드는 df.",
+            {
+              "answer": "dropna",
+              "type": "text"
+            },
+            "(axis=0)이다."
+          ],
+          "explanation": "axis=0은 행, axis=1은 열을 삭제 대상으로 삼는다."
+        },
+        {
+          "parts": [
+            "평균 대치는 strategy=",
+            {
+              "answer": "'mean'",
+              "type": "text",
+              "accept": [
+                "\"mean\"",
+                "mean"
+              ]
+            },
+            "을 사용한다."
+          ],
+          "explanation": "SimpleImputer의 mean은 열별 평균, median은 중앙값이다."
+        },
+        {
+          "parts": [
+            "사분위 범위 IQR = ",
+            {
+              "answer": "Q3-Q1",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "25% 지점 Q1과 75% 지점 Q3의 차이다."
+        },
+        {
+          "parts": [
+            "IQR 상한은 Q3 + ",
+            {
+              "answer": "1.5",
+              "type": "text"
+            },
+            " × IQR이다."
+          ],
+          "explanation": "여기서는 1.5×IQR 규칙으로 경계를 구한다."
+        },
+        {
+          "parts": [
+            "최대최소 정규화 도구는 ",
+            {
+              "answer": "MinMaxScaler",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "훈련의 최소·최대를 기준으로 변환한다."
+        },
+        {
+          "parts": [
+            "테스트 자료에는 기준을 다시 학습하지 않고 ",
+            {
+              "answer": "transform",
+              "type": "text"
+            },
+            "만 적용한다."
+          ],
+          "explanation": "fit 또는 fit_transform은 훈련 자료에만 적용한다."
+        },
+        {
+          "parts": [
+            "같은 행의 두 수치를 점으로 나타내는 그래프는 ",
+            {
+              "answer": "산점도",
+              "type": "text"
+            },
+            "다."
+          ],
+          "explanation": "scatter로 그린다."
+        },
+        {
+          "parts": [
+            "범주별 개수나 요약값 비교에는 ",
+            {
+              "answer": "막대그래프",
+              "type": "text"
+            },
+            "를 사용한다."
+          ],
+          "explanation": "bar로 그린다."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ml-prep-1",
+          "question": "기계학습을 설명한 것으로 옳은 것은?",
+          "choices": [
+            "자료에서 패턴을 학습해 새로운 자료의 예측·판단 등에 활용한다",
+            "모든 경우의 정답 규칙을 사람이 직접 작성하는 방법만 뜻한다",
+            "테스트 정답을 입력 특성에 넣는 방법이다",
+            "모든 학습은 정답이 있는 자료만 사용한다",
+            "평가 없이 훈련 자료를 외우면 언제나 좋은 모델이다"
+          ],
+          "answer": 0,
+          "explanation": "기계학습은 자료를 바탕으로 모델을 학습한다. 새 자료에서의 성능은 별도로 평가한다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-prep-2",
+          "question": "공부시간·출석률로 점수를 예측할 때 이 예제의 올바른 X와 y는?",
+          "choices": [
+            "X=df[['공부시간','점수']], y=df['출석률']",
+            "X=df[['공부시간','출석률']], y=df['점수']",
+            "X=df[['학생번호','점수']], y=df['공부시간']",
+            "X=df[['점수']], y=df['점수']",
+            "X=df[['학생번호']], y=None"
+          ],
+          "answer": 1,
+          "explanation": "입력은 공부시간·출석률, 목표는 점수다. 목표값을 입력에 넣지 않는다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-prep-3",
+          "question": "결측치와 0의 관계를 바르게 설명한 것은?",
+          "choices": [
+            "isna()는 0인 값만 찾는다",
+            "결측치가 있으면 모든 열을 삭제해야 한다",
+            "0은 실제 값일 수 있어 결측치와 구분한다",
+            "모든 0은 반드시 결측치다",
+            "None은 항상 숫자 0으로 자동 바뀐다"
+          ],
+          "answer": 2,
+          "explanation": "결측치는 비어 있거나 확인되지 않은 값이다. 0이라는 관측값과 같은 뜻이 아니다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-prep-4",
+          "question": "df.dropna(axis=0)의 기본 동작은?",
+          "choices": [
+            "결측치를 모두 평균으로 대체한다",
+            "각 열의 최댓값을 1로 만든다",
+            "결측치인 셀만 없애 각 행의 길이를 다르게 만든다",
+            "결측치가 하나라도 있는 행을 제외한 새 표를 반환한다",
+            "결측치가 있는 열만 모두 삭제한다"
+          ],
+          "answer": 3,
+          "explanation": "기본 how=any에서 axis=0은 행을 삭제 대상으로 삼는다. axis=1은 열이다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-prep-5",
+          "question": "공부시간과 출석률 열에 결측치가 하나씩 있다. df.isna().sum()에서 해당 열의 값은?",
+          "choices": [
+            "공부시간 0, 출석률 0",
+            "각 열의 점수 평균",
+            "각 행의 전체 값 합계",
+            "항상 전체 자료 수 12",
+            "공부시간 1, 출석률 1"
+          ],
+          "answer": 4,
+          "explanation": "isna()가 만든 True를 열별로 합하므로 열마다 결측치 수를 얻는다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-prep-6",
+          "question": "숫자 열의 결측치를 열별 평균으로 대치하는 설정은?",
+          "choices": [
+            "SimpleImputer(strategy='mean')",
+            "SimpleImputer(strategy='median')",
+            "MinMaxScaler()",
+            "train_test_split()",
+            "KMeans(n_clusters=3)"
+          ],
+          "answer": 0,
+          "explanation": "mean은 평균, median은 중앙값이다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-prep-7",
+          "question": "큰 이상치가 섞인 열에서 중앙값 대치가 평균 대치보다 유리할 수 있는 이유는?",
+          "choices": [
+            "중앙값은 항상 평균과 같기 때문이다",
+            "중앙값은 큰 값의 크기에 평균보다 덜 민감하기 때문이다",
+            "중앙값은 언제나 모든 예측 오차를 0으로 만들기 때문이다",
+            "중앙값은 모든 이상치를 자동 삭제하기 때문이다",
+            "평균은 결측치가 있으면 절대 계산할 수 없기 때문이다"
+          ],
+          "answer": 1,
+          "explanation": "중앙값은 정렬된 위치를 기준으로 하므로 극단적으로 큰 값의 영향을 평균보다 덜 받는다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-prep-8",
+          "question": "imputer와 scaler를 테스트 자료에 적용하는 올바른 방법은?",
+          "choices": [
+            "분리 전에 모든 자료로 기준을 학습한다",
+            "테스트 정답을 특성에 합쳐 변환한다",
+            "훈련 자료에 fit_transform, 테스트 자료에 transform을 적용한다",
+            "훈련·테스트 각각에 fit_transform을 적용한다",
+            "테스트 자료로 평균을 정한 뒤 훈련에 적용한다"
+          ],
+          "answer": 2,
+          "explanation": "기준은 훈련 자료에서만 학습하고 테스트에는 같은 기준으로 변환한다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-prep-9",
+          "question": "Q1=20, Q3=40인 열에서 1.5×IQR 경계를 사용한다. 값 100을 상한으로 클리핑하면?",
+          "choices": [
+            "20",
+            "100",
+            "60",
+            "70",
+            "40"
+          ],
+          "answer": 3,
+          "explanation": "IQR=20이고 상한=40+1.5×20=70이다. 100을 70으로 바꾼다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-prep-10",
+          "question": "IQR 경계로 clip한 결과에 대한 설명으로 옳은 것은?",
+          "choices": [
+            "모든 경계 밖의 행을 반드시 삭제한다",
+            "모든 값을 평균 한 값으로 바꾼다",
+            "자료 전체를 0과 1로만 바꾼다",
+            "목표값을 입력 특성으로 이동한다",
+            "경계 밖의 값을 경계값으로 바꾸며 행 수는 유지한다"
+          ],
+          "answer": 4,
+          "explanation": "클리핑은 값을 하한·상한으로 제한하는 보정이다. 행 삭제와 다르다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-prep-11",
+          "question": "훈련 최솟값 10, 최댓값 50일 때 최대최소 정규화한 값 30은?",
+          "choices": [
+            "0.5",
+            "0.6",
+            "20",
+            "40",
+            "1.5"
+          ],
+          "answer": 0,
+          "explanation": "(30−10)/(50−10)=20/40=0.5다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-prep-12",
+          "question": "MinMaxScaler에 관한 설명으로 옳은 것은?",
+          "choices": [
+            "테스트 자료로 기준을 다시 학습하는 것이 원칙이다",
+            "훈련의 최소·최대로 크기를 변환하며 이상치를 자동 제거하지 않는다",
+            "모든 이상치를 자동 삭제한다",
+            "정규화 뒤 자료는 반드시 정규분포가 된다",
+            "새 값도 조건 없이 항상 0~1에 들어간다"
+          ],
+          "answer": 1,
+          "explanation": "최대최소 정규화와 이상치 보정은 다른 작업이다. 훈련 범위 밖의 새 값은 0~1 밖으로 나갈 수 있다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-prep-13",
+          "question": "상관계수 히트맵의 해석으로 옳은 것은?",
+          "choices": [
+            "히트맵 자체가 테스트 정답을 예측한 결과다",
+            "히트맵은 범주별 학생 수만 표현할 수 있다",
+            "값과 색으로 변수 간 선형 관계를 살피되 인과관계로 단정하지 않는다",
+            "색이 진하면 항상 원인과 결과임을 증명한다",
+            "상관계수 0이면 모든 비선형 관계도 없다"
+          ],
+          "answer": 2,
+          "explanation": "상관계수는 선형 관계를 요약한 값이며 인과관계를 증명하지 않는다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "ml-prep-14",
+          "question": "plt.scatter(plot_df['공부시간'], plot_df['점수'])에서 점 하나의 의미는?",
+          "choices": [
+            "두 열의 열 이름 문자열",
+            "모든 점수의 합계",
+            "군집 중심만",
+            "같은 학생의 공부시간·점수 한 쌍",
+            "학생 전체의 평균값 한 쌍만"
+          ],
+          "answer": 3,
+          "explanation": "산점도는 같은 행의 x·y 값을 한 점으로 표시한다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "ml-prep-15",
+          "question": "70점 미만 5명·이상 4명을 막대그래프로 표시할 때 x와 높이의 의미는?",
+          "choices": [
+            "x는 모든 학생의 개별 번호, 높이는 항상 1",
+            "x는 상관계수, 높이는 군집 번호",
+            "x는 예측 오차, 높이는 정규화 기준",
+            "x와 높이는 반드시 같은 단위의 연속값",
+            "x는 두 점수 범주, 높이는 각 범주의 학생 수"
+          ],
+          "answer": 4,
+          "explanation": "막대그래프는 범주별 개수나 요약값을 비교한다. 이 예제는 범주별 학생 수다.",
+          "difficulty": "상"
+        }
+      ],
+      "papers": [
+        {
+          "title": "기계 학습 준비하기",
+          "model": "",
+          "algorithm": "bfs",
+          "questionIds": [
+            "ml-prep-1",
+            "ml-prep-2",
+            "ml-prep-3",
+            "ml-prep-4",
+            "ml-prep-5",
+            "ml-prep-6",
+            "ml-prep-7",
+            "ml-prep-8",
+            "ml-prep-9",
+            "ml-prep-10",
+            "ml-prep-11",
+            "ml-prep-12",
+            "ml-prep-13",
+            "ml-prep-14",
+            "ml-prep-15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-training",
+      "title": "3. 기계학습 3 - 기계 학습 진행하기",
+      "description": "학습 유형 · 선형회귀·분류·k-means · 자료 분리·학습·평가",
+      "lessons": [
+        {
+          "title": "학습 유형과 작업 절차 구별",
+          "body": "자료를 준비하고 모델을 학습·평가하는 것은 작업 절차다. 지도·비지도·강화는 정답과 환경의 피드백을 어떻게 사용하는지에 따른 학습 유형이다. 같은 절차 안에서도 풀려는 문제에 따라 유형과 모델이 달라진다.",
+          "type": "concept"
+        },
+        {
+          "title": "기계학습의 세 유형",
+          "body": "강화학습은 개념과 대표 알고리즘을 구분하고, 코드 실습은 scikit-learn의 회귀·분류·군집 모델로 진행한다.",
+          "type": "table",
+          "columns": [
+            "유형",
+            "학습에 사용하는 정보",
+            "예시·모델"
+          ],
+          "rows": [
+            [
+              "지도학습",
+              "입력 X와 목표값 y",
+              "연속값 회귀: LinearRegression / 종류 분류: KNeighborsClassifier, LogisticRegression, DecisionTreeClassifier"
+            ],
+            [
+              "비지도학습",
+              "정답 y 없이 입력 자료의 구조",
+              "비슷한 자료 군집화: KMeans"
+            ],
+            [
+              "강화학습",
+              "환경에서 행동한 뒤 얻는 보상",
+              "누적 보상을 높이는 행동 전략: Q-learning, DQN 등"
+            ]
+          ]
+        },
+        {
+          "title": "지도학습 · 회귀와 분류",
+          "body": "회귀는 연속적인 수치를 예측하는 문제다. 분류는 정해진 종류나 범주 중 하나를 예측하는 문제다. 숫자로 표시된 결과라도 의미가 꽃 종류 0·1·2라면 분류다.",
+          "type": "concept",
+          "bullets": [
+            "가격·점수처럼 수치를 예측하는 문제와 스팸 여부·꽃 종류처럼 범주를 예측하는 문제를 구별한다.",
+            "LogisticRegression은 이름에 Regression이 들어가지만 분류에 사용하는 모델이다. 여기서는 가까운 이웃을 보는 KNeighborsClassifier를 실습한다."
+          ]
+        },
+        {
+          "title": "비지도학습 · 군집과 분류의 차이",
+          "body": "군집은 정답 종류를 주지 않고 입력 자료의 비슷한 정도로 집단을 만드는 작업이다. k-means는 미리 정한 k개 중심에 가까운 자료를 묶고 중심을 갱신한다.",
+          "type": "concept",
+          "bullets": [
+            "분류는 주어진 정답 범주를 예측한다. 군집은 정답 없이 집단을 찾는다.",
+            "군집 번호 0·1·2는 편의상 붙인 이름이다. 실제 정답 종류나 크기의 순서를 뜻하지 않는다.",
+            "k-means는 거리 기반이므로 특성별 크기의 영향을 받으며, 길쭉한 집단이나 크게 다른 밀도의 집단에 항상 적합한 것은 아니다."
+          ]
+        },
+        {
+          "title": "강화학습 · 정답표 대신 보상",
+          "body": "강화학습의 에이전트는 환경을 관찰하고 행동을 선택하며 보상을 받는다. 한 번의 보상만이 아니라 장기적인 누적 보상을 높이는 정책을 학습한다. 게임 조작이나 로봇 제어가 예시다.",
+          "type": "concept",
+          "bullets": [
+            "Q-learning은 상태·행동의 가치를 학습하는 대표 방법이고, DQN은 신경망으로 행동 가치를 근사하는 방법이다.",
+            "보상은 각 입력에 미리 붙은 정답 y와 같은 뜻이 아니다."
+          ]
+        },
+        {
+          "title": "공통 흐름 · 나누기 → 학습 → 예측 → 평가",
+          "body": "지도학습에서는 X와 y를 함께 나눈다. 군집에서는 X만 나눠 새 표본에 적용하는 평가를 할 수 있다.",
+          "type": "table",
+          "columns": [
+            "단계",
+            "지도학습",
+            "군집 예제"
+          ],
+          "rows": [
+            [
+              "분리",
+              "train_test_split(X, y, ...)",
+              "train_test_split(X, ...)"
+            ],
+            [
+              "전처리",
+              "훈련 기준 fit_transform / 테스트 transform",
+              "훈련 기준 fit_transform / 테스트 transform"
+            ],
+            [
+              "학습",
+              "model.fit(X_train, y_train)",
+              "model.fit(X_train)"
+            ],
+            [
+              "예측",
+              "model.predict(X_test)",
+              "model.predict(X_test) → 군집 번호"
+            ],
+            [
+              "평가",
+              "실제 y_test와 예측값 비교",
+              "자료 간 거리와 할당 군집으로 구조 평가"
+            ]
+          ]
+        },
+        {
+          "title": "훈련·테스트 분리의 의미",
+          "body": "훈련 자료는 모델의 계수·규칙을 학습하는 데 쓰고, 테스트 자료는 새 자료에 대한 성능을 평가하는 데 쓴다. 훈련 점수가 높다는 이유만으로 좋은 모델이라고 결론 내리지 않는다.",
+          "type": "concept",
+          "bullets": [
+            "test_size=0.2는 약 20%를 테스트용으로 남긴다. random_state는 무작위 분리의 재현에 사용하며 정확도를 높이는 값 자체는 아니다.",
+            "분류의 stratify=y는 정답 범주의 비율이 훈련·테스트에 비슷하게 유지되도록 나누는 설정이다. 연속적인 회귀 목표값에 그대로 쓰지 않는다.",
+            "모델이나 설정을 여러 번 골라야 할 때는 훈련 자료 안의 검증 자료나 교차검증을 사용한다. 최종 테스트 자료는 설정 선택에 반복 사용하지 않는다.",
+            "시계열처럼 순서가 중요한 자료에서는 단순 무작위 분리 대신 시간 순서를 고려한다."
+          ]
+        },
+        {
+          "title": "선형회귀 · 직선의 관계 학습",
+          "body": "특성이 하나일 때 선형회귀의 예측식은 y ≈ a×x+b다. a는 기울기, b는 절편이며, LinearRegression은 훈련 자료의 예측 오차 제곱합이 작아지는 계수를 찾는다. 여러 특성을 쓰는 선형회귀도 가능하다.",
+          "type": "concept",
+          "bullets": [
+            "실습은 scikit-learn 내장 당뇨병 자료의 bmi 특성 하나로 수치 목표를 예측한다. 자료는 442행이며 loader의 기본 특성값은 이미 조정된 값이다.",
+            "코드의 coef_는 계수, intercept_는 절편이다. 계수와 관찰된 관계만으로 원인·결과를 단정하지 않는다."
+          ]
+        },
+        {
+          "title": "선형회귀 코드",
+          "body": "자료 불러오기부터 분리·학습·예측·평가까지의 전체 예제다. 이 자료에는 결측치가 없어 결측치 대치를 생략한다. 선형회귀 예제에는 별도 최대최소 정규화를 적용하지 않는다.",
+          "type": "code",
+          "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndata = load_diabetes(as_frame=True)\nX = data.data[['bmi']]  # 특성 하나라도 2차원 표로 선택\ny = data.target\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\n\nmae = mean_absolute_error(y_test, y_pred)\nmse = mean_squared_error(y_test, y_pred)\nrmse = mse ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint('기울기:', model.coef_[0])\nprint('절편:', model.intercept_)\nprint('MAE:', mae, 'MSE:', mse, 'RMSE:', rmse, 'R2:', r2)",
+          "bullets": [
+            "필요한 클래스와 함수만 각각의 sklearn 하위 모듈에서 가져온다. 학습에는 y_train, 평가에는 y_test를 사용한다.",
+            "이 설정의 테스트 결과는 MAE 약 52.26, RMSE 약 63.73, R² 약 0.23이다. R² 0.23을 분류 정확도 23%로 해석하지 않는다."
+          ]
+        },
+        {
+          "title": "회귀 평가지표",
+          "body": "예측값과 실제값의 차이를 수치로 요약한다.",
+          "type": "table",
+          "columns": [
+            "지표",
+            "뜻",
+            "좋은 방향"
+          ],
+          "rows": [
+            [
+              "MAE",
+              "절대 오차의 평균. 목표값과 같은 단위다.",
+              "작을수록 좋음"
+            ],
+            [
+              "MSE",
+              "오차 제곱의 평균. 큰 오차의 영향이 커진다.",
+              "작을수록 좋음"
+            ],
+            [
+              "RMSE",
+              "MSE의 제곱근. 목표값과 같은 단위다.",
+              "작을수록 좋음"
+            ],
+            [
+              "R²",
+              "실제값의 평균만 예측하는 기준과 비교한 설명력 지표다.",
+              "1이 가장 좋고 0은 평균 기준 수준, 음수도 가능"
+            ]
+          ]
+        },
+        {
+          "title": "분류 · 가까운 이웃으로 종류 예측",
+          "body": "KNeighborsClassifier는 입력과 가까운 훈련 표본 k개의 정답을 살펴 종류를 예측한다. 실습에서는 n_neighbors=5로 설정한다. 거리를 비교하므로 꽃받침·꽃잎 길이의 크기를 훈련 기준으로 정규화한다.",
+          "type": "concept",
+          "bullets": [
+            "붓꽃 자료는 150행, 길이·너비 특성 4개, 목표 종류 3개로 구성된다. 숫자 정답 0·1·2는 꽃 종류의 이름표다.",
+            "이웃 수 5와 k-means의 군집 수 3은 서로 다른 설정이다."
+          ]
+        },
+        {
+          "title": "분류 코드",
+          "body": "X와 y를 함께 나누고, 훈련에서 구한 정규화 기준을 테스트에 적용한다. 세 종류이므로 정밀도·재현율·F1은 각 종류를 같은 비중으로 평균한 macro 값을 사용한다.",
+          "type": "code",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix\n\ndata = load_iris(as_frame=True)\nX = data.data\ny = data.target\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\nscaler = MinMaxScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nmodel = KNeighborsClassifier(n_neighbors=5)\nmodel.fit(X_train_scaled, y_train)\ny_pred = model.predict(X_test_scaled)\nprint('정확도:', accuracy_score(y_test, y_pred))\nprint('정밀도:', precision_score(y_test, y_pred, average='macro', zero_division=0))\nprint('재현율:', recall_score(y_test, y_pred, average='macro', zero_division=0))\nprint('F1:', f1_score(y_test, y_pred, average='macro', zero_division=0))\nprint(confusion_matrix(y_test, y_pred, labels=[0, 1, 2]))",
+          "bullets": [
+            "zero_division=0은 계산 분모가 0인 경우 해당 지표를 0으로 처리하는 설정이다.",
+            "confusion_matrix는 행이 실제 종류, 열이 예측 종류다. 여기서는 labels=[0,1,2] 순서로 표시한다.",
+            "이 설정에서는 테스트 30개 중 29개를 맞혀 정확도가 약 0.967이다. 이 작은 내장 자료의 점수를 다른 분류 문제의 성능으로 일반화하지 않는다."
+          ]
+        },
+        {
+          "title": "분류 평가지표",
+          "body": "특정 종류를 양성으로 볼 때 정밀도·재현율의 분모를 구별한다.",
+          "type": "table",
+          "columns": [
+            "지표",
+            "뜻",
+            "해석"
+          ],
+          "rows": [
+            [
+              "정확도 accuracy",
+              "전체 예측 중 맞힌 비율",
+              "불균형한 자료에서는 다수 범주만 맞혀도 높을 수 있음"
+            ],
+            [
+              "정밀도 precision",
+              "양성이라고 예측한 것 중 실제 양성의 비율",
+              "TP / (TP+FP)"
+            ],
+            [
+              "재현율 recall",
+              "실제 양성 중 양성으로 찾아낸 비율",
+              "TP / (TP+FN)"
+            ],
+            [
+              "F1",
+              "정밀도와 재현율의 조화평균",
+              "2PR / (P+R), 둘 중 하나만 높으면 낮아짐"
+            ],
+            [
+              "혼동행렬",
+              "실제 종류별로 어떤 종류를 예측했는지 센 표",
+              "대각선은 맞힌 개수, 그 밖은 혼동한 개수"
+            ]
+          ]
+        },
+        {
+          "title": "k-means · 정답 없이 가까운 집단 찾기",
+          "body": "n_clusters는 만들 군집 수다. k-means는 자료를 가까운 중심에 할당하고 중심을 다시 구하는 과정을 반복한다. 중심 초기화에 따라 결과가 달라질 수 있어 random_state를 지정하고 n_init=10으로 여러 초기화를 비교한다.",
+          "type": "concept",
+          "bullets": [
+            "이 예제는 두 특성의 가상 점 150개를 만든다. make_blobs가 함께 반환하는 생성용 정답은 _로 받아 사용하지 않는다.",
+            "새 자료에도 군집을 할당하는 흐름을 익히기 위해 X를 훈련·테스트로 나눈다. 전체 자료의 구조를 탐색하는 군집 분석에서는 전체 X에 학습하는 경우도 있다."
+          ]
+        },
+        {
+          "title": "k-means 코드",
+          "body": "fit에는 X만 전달한다. predict가 반환하는 값은 정답 예측값이 아니라 학습한 중심에 따른 군집 번호다. 실루엣은 테스트 점들과 그 점들의 할당 군집으로 구한다.",
+          "type": "code",
+          "code": "from sklearn.datasets import make_blobs\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX, _ = make_blobs(n_samples=150, centers=3, cluster_std=0.7, random_state=42)\nX_train, X_test = train_test_split(X, test_size=0.2, random_state=42)\nscaler = MinMaxScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nmodel = KMeans(n_clusters=3, n_init=10, random_state=42)\nmodel.fit(X_train_scaled)           # 정답 y를 전달하지 않음\ncluster_pred = model.predict(X_test_scaled)\nprint('새 자료의 군집 번호:', cluster_pred)\nprint('훈련 관성:', model.inertia_)\nprint('테스트 실루엣:', silhouette_score(X_test_scaled, cluster_pred))",
+          "bullets": [
+            "군집 번호를 그대로 실제 종류의 번호와 비교해 정확도를 계산하면 안 된다. 번호 자체는 임의의 이름표다.",
+            "실루엣은 평가 자료의 할당 군집 수가 2개 이상이고 표본 수보다 작을 때 계산할 수 있다.",
+            "이 가상 자료의 훈련 관성은 약 0.423, 테스트 실루엣은 약 0.878이다. 지표는 자료·척도·분리에 따른 값이며 다른 과제의 정확도와 비교하지 않는다."
+          ]
+        },
+        {
+          "title": "군집 평가지표",
+          "body": "정답 없이 계산하는 구조 지표는 분류 정확도와 의미가 다르다.",
+          "type": "table",
+          "columns": [
+            "지표",
+            "뜻",
+            "주의점"
+          ],
+          "rows": [
+            [
+              "관성 inertia",
+              "각 점에서 소속 중심까지 거리의 제곱합. model.inertia_는 훈련 자료의 값이다.",
+              "같은 자료·척도에서 작으면 내부가 조밀하지만 k를 늘리면 대체로 감소"
+            ],
+            [
+              "실루엣 silhouette",
+              "같은 군집 내부의 가까움과 다른 군집과의 분리를 함께 평가한다. 범위는 −1~1이다.",
+              "대체로 클수록 잘 분리된 구조. 높은 값이 실제 의미 있는 집단을 증명하는 것은 아님"
+            ]
+          ]
+        },
+        {
+          "title": "문제와 모델·지표 연결",
+          "body": "예측 목적에 맞는 지표를 선택한다. 서로 다른 과제의 지표 숫자를 그대로 비교하지 않는다.",
+          "type": "table",
+          "columns": [
+            "문제",
+            "입력·목표",
+            "모델·평가"
+          ],
+          "rows": [
+            [
+              "연속값 예측",
+              "X와 연속 목표 y",
+              "LinearRegression · MAE/MSE/RMSE/R²"
+            ],
+            [
+              "종류 예측",
+              "X와 범주 목표 y",
+              "KNeighborsClassifier 등 · 정확도/정밀도/재현율/F1/혼동행렬"
+            ],
+            [
+              "비슷한 집단 찾기",
+              "정답 없이 X",
+              "KMeans · 관성/실루엣"
+            ],
+            [
+              "행동 전략 학습",
+              "환경 관찰·행동·보상",
+              "Q-learning, DQN 등 · 환경에 맞는 누적 보상 평가"
+            ]
+          ]
+        }
+      ],
+      "memory": [
+        {
+          "parts": [
+            "입력과 정답 y로 학습하는 유형은 ",
+            {
+              "answer": "지도학습",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "정답 없이 구조를 찾는 유형은 비지도학습이다."
+        },
+        {
+          "parts": [
+            "연속적인 수치 예측은 ",
+            {
+              "answer": "회귀",
+              "type": "text"
+            },
+            " 문제다."
+          ],
+          "explanation": "종류나 범주 예측은 분류다."
+        },
+        {
+          "parts": [
+            "선형회귀 모델 클래스는 ",
+            {
+              "answer": "LinearRegression",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "계수와 절편을 학습한다."
+        },
+        {
+          "parts": [
+            "모델 학습 메서드는 ",
+            {
+              "answer": "fit",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "예측 메서드는 predict다."
+        },
+        {
+          "parts": [
+            "분류에서 정답 종류의 비율을 고려하는 분리 설정은 ",
+            {
+              "answer": "stratify=y",
+              "type": "text"
+            },
+            "다."
+          ],
+          "explanation": "train_test_split에서 사용한다."
+        },
+        {
+          "parts": [
+            "회귀 RMSE는 MSE의 ",
+            {
+              "answer": "제곱근",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "목표값과 같은 단위의 오차다."
+        },
+        {
+          "parts": [
+            "실제 양성 중 찾아낸 비율은 ",
+            {
+              "answer": "재현율",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "정밀도는 양성 예측 중 실제 양성의 비율이다."
+        },
+        {
+          "parts": [
+            "정밀도와 재현율의 조화평균은 ",
+            {
+              "answer": "F1",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "정밀도·재현율을 함께 살핀다."
+        },
+        {
+          "parts": [
+            "k-means의 군집 수 설정 이름은 ",
+            {
+              "answer": "n_clusters",
+              "type": "text"
+            },
+            "다."
+          ],
+          "explanation": "KNeighborsClassifier의 이웃 수 n_neighbors와 구별한다."
+        },
+        {
+          "parts": [
+            "군집 내부 가까움과 군집 간 분리를 함께 보는 지표는 ",
+            {
+              "answer": "실루엣",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "−1~1 범위이며 일반적으로 클수록 분리된 구조다."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ml-train-1",
+          "question": "학습 유형과 설명을 바르게 연결한 것은?",
+          "choices": [
+            "지도: X와 y / 비지도: 정답 없이 X / 강화: 행동 뒤 보상",
+            "지도: 보상만 / 비지도: 정답표 / 강화: CSV 삭제",
+            "지도·비지도·강화는 모두 그래프의 종류다",
+            "기계학습은 모두 같은 종류의 정답 y를 요구한다",
+            "강화학습은 항상 군집 번호를 맞히는 문제다"
+          ],
+          "answer": 0,
+          "explanation": "정답과 환경의 피드백을 어떻게 사용하는지에 따라 유형을 구별한다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-train-2",
+          "question": "다음 중 회귀 문제는?",
+          "choices": [
+            "게임에서 누적 보상을 높이는 행동을 학습하기",
+            "공부시간으로 연속적인 점수를 예측하기",
+            "메일을 스팸·정상으로 구분하기",
+            "꽃 종류를 0·1·2로 구분하기",
+            "정답 없이 고객을 집단으로 묶기"
+          ],
+          "answer": 1,
+          "explanation": "회귀의 목표는 연속적인 수치다. 범주를 숫자로 표시했다고 회귀가 되지는 않는다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-train-3",
+          "question": "종류가 0·1·2로 표시된 붓꽃을 예측하는 문제의 유형과 실습 모델은?",
+          "choices": [
+            "강화학습 / MinMaxScaler",
+            "결측치 대치 / SimpleImputer",
+            "지도학습 분류 / KNeighborsClassifier",
+            "지도학습 회귀 / LinearRegression",
+            "비지도 군집 / KMeans"
+          ],
+          "answer": 2,
+          "explanation": "0·1·2는 수량이 아니라 꽃 종류의 이름표이므로 분류다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-train-4",
+          "question": "정답 종류 없이 비슷한 자료끼리 집단을 찾는 실습 모델은?",
+          "choices": [
+            "KNeighborsClassifier",
+            "SimpleImputer",
+            "train_test_split",
+            "KMeans",
+            "LinearRegression"
+          ],
+          "answer": 3,
+          "explanation": "KMeans는 정답 y 없이 입력 자료의 거리 구조로 군집을 만든다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-train-5",
+          "question": "강화학습의 핵심은?",
+          "choices": [
+            "각 행의 미리 주어진 종류 정답만 복사한다",
+            "모든 결측치를 중앙값으로 바꾼다",
+            "무조건 k개 집단만 만든다",
+            "항상 회귀 직선 하나를 구한다",
+            "환경에서 행동하고 받은 보상을 바탕으로 누적 보상을 높이는 전략을 학습한다"
+          ],
+          "answer": 4,
+          "explanation": "보상과 행동 전략을 학습하는 과정이며 지도학습의 정답표와 구별한다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-train-6",
+          "question": "지도학습의 올바른 기본 순서는?",
+          "choices": [
+            "자료 분리 → 훈련 기준 전처리 → fit(X_train,y_train) → predict(X_test) → y_test와 평가",
+            "테스트 정답으로 학습 → 훈련 자료 예측 → 결과 삭제",
+            "전체 자료로 fit → 그 뒤 테스트 분리 → 테스트 정답을 X에 추가",
+            "정답 없이 fit(X_test) → y_train을 덮어쓰기",
+            "평가 점수를 정한 뒤 자료를 조작"
+          ],
+          "answer": 0,
+          "explanation": "훈련에 쓰지 않은 자료로 예측을 평가해야 새 자료의 성능을 확인할 수 있다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "ml-train-7",
+          "question": "100개 자료에서 test_size=0.2로 나눌 때의 의도와 random_state의 역할은?",
+          "choices": [
+            "항상 정확도가 0.2가 되도록 만든다",
+            "약 20개를 테스트로 남기고, random_state는 같은 무작위 분리를 재현한다",
+            "20개만 훈련하고 random_state가 정확도를 보장한다",
+            "모든 자료를 테스트에 중복 저장한다",
+            "정답의 20%를 임의로 수정한다"
+          ],
+          "answer": 1,
+          "explanation": "test_size는 테스트 비율, random_state는 무작위 절차 재현을 위한 설정이다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-train-8",
+          "question": "분류에서 train_test_split의 stratify=y를 사용하는 목적은?",
+          "choices": [
+            "정규화 범위를 0~1로 만들기",
+            "테스트 정답을 모델에 미리 학습시키기",
+            "정답 종류의 비율을 분리된 자료에 비슷하게 유지하기",
+            "목표 y를 입력 X에 합치기",
+            "회귀 직선의 기울기를 구하기"
+          ],
+          "answer": 2,
+          "explanation": "층화 분리는 분류의 정답 범주 비율을 고려한다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-train-9",
+          "question": "선형회귀 코드에서 모델 학습과 테스트 예측이 올바르게 연결된 것은?",
+          "choices": [
+            "model.predict(X_train,y_train) / model.fit(X_test)",
+            "model.fit(y_test) / model.predict(y_train)",
+            "model.fit(X_train,y_test) / model.predict(y_train)",
+            "model.fit(X_train,y_train) / model.predict(X_test)",
+            "model.fit(X_test,y_test) / model.predict(y_train)"
+          ],
+          "answer": 3,
+          "explanation": "훈련 입력과 훈련 정답으로 학습한 뒤 테스트 입력으로 예측한다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-train-10",
+          "question": "회귀 평가지표의 방향을 바르게 설명한 것은?",
+          "choices": [
+            "모든 지표는 클수록 좋다",
+            "R²는 절대 음수가 될 수 없다",
+            "MAE는 반드시 0~1 사이의 정확도다",
+            "RMSE는 혼동행렬의 대각선 개수다",
+            "MAE·MSE·RMSE는 작을수록 좋고 R²는 1에 가까울수록 좋다"
+          ],
+          "answer": 4,
+          "explanation": "회귀 오차 지표는 작을수록 좋다. R²는 음수도 가능하며 분류 정확도와 다르다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-train-11",
+          "question": "실제 양성 10개 중 6개를 찾아냈고, 양성이라고 예측한 8개 중 6개가 맞았다. 정밀도·재현율은?",
+          "choices": [
+            "6/8, 6/10",
+            "6/10, 6/8",
+            "8/10, 10/8",
+            "6/6, 8/10",
+            "10/6, 8/6"
+          ],
+          "answer": 0,
+          "explanation": "정밀도 분모는 양성 예측 수 8, 재현율 분모는 실제 양성 수 10이다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-train-12",
+          "question": "혼동행렬을 confusion_matrix(y_test,y_pred)로 구했다. 기본 의미로 옳은 것은?",
+          "choices": [
+            "모든 값은 반드시 0과 1뿐이다",
+            "행은 실제 종류, 열은 예측 종류이며 대각선은 맞힌 개수다",
+            "행은 예측, 열은 실제이며 대각선은 항상 0이다",
+            "모든 칸은 회귀 기울기다",
+            "군집 중심의 좌표만 나타낸다"
+          ],
+          "answer": 1,
+          "explanation": "혼동행렬은 실제 종류에 따라 예측 종류의 개수를 세며 대각선은 올바른 예측이다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "ml-train-13",
+          "question": "k-means 군집 번호가 [0,1,2]이고 실제 종류 이름표가 [2,0,1]과 대응한다. 올바른 설명은?",
+          "choices": [
+            "k-means는 fit(X_train,y_train)으로만 학습할 수 있다",
+            "군집 번호 자체가 실루엣 점수다",
+            "군집 번호는 임의의 이름표이므로 번호가 다르다는 이유만으로 오분류라고 단정할 수 없다",
+            "번호가 다르면 구조가 같아도 반드시 잘못된 군집이다",
+            "군집 2는 항상 군집 0보다 더 우수하다"
+          ],
+          "answer": 2,
+          "explanation": "군집 번호에는 정답 종류의 의미나 크기 순서가 없다. 구조·필요한 외부 기준으로 평가한다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "ml-train-14",
+          "question": "군집 수를 늘리자 관성이 작아졌다. 적절한 판단은?",
+          "choices": [
+            "관성은 분류 정밀도이므로 1이 최선이다",
+            "관성은 늘 음수다",
+            "관성이 작아지면 실루엣은 반드시 정확히 1이다",
+            "관성은 k 증가에 따라 대체로 감소하므로 감소만으로 최적 군집 수를 단정하지 않는다",
+            "가장 작은 관성을 주는 가장 큰 k가 언제나 정답이다"
+          ],
+          "answer": 3,
+          "explanation": "관성 하나만으로 군집 수를 결정하지 않고 분리도·목적 등도 함께 살핀다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "ml-train-15",
+          "question": "다음 중 적절한 평가 방식은?",
+          "choices": [
+            "회귀에도 범주 정확도만 사용한다",
+            "군집 번호를 정답 번호와 그대로 비교한 정확도만 쓴다",
+            "테스트 성능을 계속 확인하며 설정을 고르고 같은 테스트 점수를 최종 성능으로 확정한다",
+            "훈련 자료에서 가장 높은 점수만 나오면 평가를 끝낸다",
+            "회귀는 MAE·RMSE 등, 분류는 정확도·F1 등, 군집은 정답 없이 실루엣 등을 살핀다"
+          ],
+          "answer": 4,
+          "explanation": "문제의 목표에 맞는 지표를 고르고 설정 선택에는 검증 자료를 사용해 최종 테스트 정보를 보호한다.",
+          "difficulty": "상"
+        }
+      ],
+      "papers": [
+        {
+          "title": "기계 학습 진행하기",
+          "model": "",
+          "algorithm": "bfs",
+          "questionIds": [
+            "ml-train-1",
+            "ml-train-2",
+            "ml-train-3",
+            "ml-train-4",
+            "ml-train-5",
+            "ml-train-6",
+            "ml-train-7",
+            "ml-train-8",
+            "ml-train-9",
+            "ml-train-10",
+            "ml-train-11",
+            "ml-train-12",
+            "ml-train-13",
+            "ml-train-14",
+            "ml-train-15"
+          ]
+        }
+      ]
     }
   ],
   "models": {
@@ -3000,6 +4278,78 @@ window.COURSES["ai-basics"] = {
     {
       "title": "pandas 공식 문서 — DataFrame.max",
       "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html"
+    },
+    {
+      "title": "scikit-learn — 시작하기",
+      "url": "https://scikit-learn.org/stable/getting_started.html"
+    },
+    {
+      "title": "scikit-learn — 결측치 대치",
+      "url": "https://scikit-learn.org/stable/modules/impute.html"
+    },
+    {
+      "title": "scikit-learn — MinMaxScaler",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html"
+    },
+    {
+      "title": "scikit-learn — 데이터 누출과 전처리",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+    },
+    {
+      "title": "scikit-learn — train_test_split",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html"
+    },
+    {
+      "title": "pandas — quantile",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.quantile.html"
+    },
+    {
+      "title": "pandas — clip",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.clip.html"
+    },
+    {
+      "title": "Seaborn — heatmap",
+      "url": "https://seaborn.pydata.org/generated/seaborn.heatmap.html"
+    },
+    {
+      "title": "Matplotlib — scatter",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.scatter.html"
+    },
+    {
+      "title": "Matplotlib — bar",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar.html"
+    },
+    {
+      "title": "scikit-learn — LinearRegression",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html"
+    },
+    {
+      "title": "scikit-learn — KNeighborsClassifier",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html"
+    },
+    {
+      "title": "scikit-learn — KMeans",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html"
+    },
+    {
+      "title": "scikit-learn — 모델 평가",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "title": "scikit-learn — 군집 평가",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html#clustering-evaluation"
+    },
+    {
+      "title": "Gymnasium — 환경·행동·보상",
+      "url": "https://gymnasium.farama.org/introduction/basic_usage/"
+    },
+    {
+      "title": "scikit-learn — SelectKBest",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectKBest.html"
+    },
+    {
+      "title": "scikit-learn — f_regression",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.f_regression.html"
     }
   ]
 };
