@@ -1,4 +1,4 @@
-// 프라하: 인공지능 기초 자료. 자료만 수정하면 화면과 문제가 연결됩니다.
+// 프라하 과목 자료
 window.COURSES["ai-basics"] = {
   "notice": "현재 학습 범위: 0. 코딩의 기초 · 1. 탐색 — 기초",
   "units": [
@@ -400,7 +400,7 @@ window.COURSES["ai-basics"] = {
           "bullets": [
             "지도에서 목적지와 직선거리상 가장 가까워 보이는 후보를 고르는 비유입니다. 그곳까지 이미 얼마나 돌아왔는지는 선택 기준에 포함하지 않습니다.",
             "아래의 T₁과 T₂는 서로 다른 경로 끝에 있는 목표 노드입니다. 어느 쪽에 도달해도 성공이지만 경로 비용은 다릅니다.",
-            "간선 숫자는 실제 이동 비용, 노드 아래 숫자는 h입니다. 목표는 생성 순간이 아니라 우선순위 큐에서 꺼냈을 때 판정합니다.",
+            "간선 숫자는 실제 이동 비용, 노드 옆 숫자는 h입니다. 목표는 생성 순간이 아니라 우선순위 큐에서 꺼냈을 때 판정합니다.",
             "장점: 휴리스틱이 유용하면 목표를 빨리 찾을 수 있습니다. 단점: 좋은 추정값이라도 전체 최저 비용 경로를 보장하지 않고, 잘못된 추정에 이끌릴 수 있습니다.",
             "엄밀히는 best-first search가 평가값으로 후보를 고르는 넓은 방식의 이름으로도 쓰이며 A*도 그 범주에 포함됩니다. 이 자료의 비교에서는 BestFS=h, A*=g+h로 구분합니다."
           ]
@@ -617,11 +617,52 @@ window.COURSES["ai-basics"] = {
           "id": "bfs-2",
           "question": "S를 꺼내 확인하고 자식을 모두 넣은 직후의 큐는? (왼쪽이 앞)",
           "choices": [
-            "[S, A, B, C]",
-            "[D, E, F]",
-            "[A, D, E]",
-            "[A, B, C]",
-            "[C, B, A]"
+            {
+              "type": "queue",
+              "items": [
+                "S",
+                "A",
+                "B",
+                "C"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "D",
+                "E",
+                "F"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "A",
+                "D",
+                "E"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "A",
+                "B",
+                "C"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "C",
+                "B",
+                "A"
+              ],
+              "caption": ""
+            }
           ],
           "answer": 3,
           "explanation": "S를 먼저 꺼내고 A, B, C를 왼쪽부터 큐 뒤에 넣습니다.",
@@ -631,11 +672,55 @@ window.COURSES["ai-basics"] = {
           "id": "bfs-3",
           "question": "S와 A를 차례로 꺼내 확인한 직후의 큐는?",
           "choices": [
-            "[C, E, D, B]",
-            "[B, C, D, E]",
-            "[D, E, B, C]",
-            "[A, B, C]",
-            "[B, D, E, C]"
+            {
+              "type": "queue",
+              "items": [
+                "C",
+                "E",
+                "D",
+                "B"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "B",
+                "C",
+                "D",
+                "E"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "D",
+                "E",
+                "B",
+                "C"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "A",
+                "B",
+                "C"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "queue",
+              "items": [
+                "B",
+                "D",
+                "E",
+                "C"
+              ],
+              "caption": ""
+            }
           ],
           "answer": 1,
           "explanation": "A를 꺼내면 B, C가 남습니다. 그 뒤에 A의 자식 D, E를 넣습니다.",
@@ -729,11 +814,55 @@ window.COURSES["ai-basics"] = {
           "id": "bfs-10",
           "question": "C를 꺼내 확인하고 자식까지 넣은 직후의 큐와, 일반적인 BFS의 부담을 바르게 짝지은 것은?",
           "choices": [
-            "[D, E, F] · 자식을 넣지 않는다",
-            "[S, C, G, H] · 현재 노드를 계속 보관한다",
-            "[D, E, F, G, H] · 폭이 넓으면 후보 보관량이 커진다",
-            "[H, G, F, E, D] · 후보는 항상 한 개만 남는다",
-            "[G, H] · 기존 후보는 모두 삭제한다"
+            {
+              "type": "queue",
+              "items": [
+                "D",
+                "E",
+                "F"
+              ],
+              "caption": "자식을 넣지 않는다"
+            },
+            {
+              "type": "queue",
+              "items": [
+                "S",
+                "C",
+                "G",
+                "H"
+              ],
+              "caption": "현재 노드를 계속 보관한다"
+            },
+            {
+              "type": "queue",
+              "items": [
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "caption": "폭이 넓으면 후보 보관량이 커진다"
+            },
+            {
+              "type": "queue",
+              "items": [
+                "H",
+                "G",
+                "F",
+                "E",
+                "D"
+              ],
+              "caption": "후보는 항상 한 개만 남는다"
+            },
+            {
+              "type": "queue",
+              "items": [
+                "G",
+                "H"
+              ],
+              "caption": "기존 후보는 모두 삭제한다"
+            }
           ],
           "answer": 2,
           "explanation": "기존 D, E, F 뒤에 G, H를 넣습니다. BFS는 한 층에 후보가 많으면 보관량이 커질 수 있습니다.",
@@ -771,11 +900,56 @@ window.COURSES["ai-basics"] = {
           "id": "dfs-3",
           "question": "S와 A를 꺼내 확인하고 각각의 자식을 넣은 직후 스택은? (오른쪽이 top)",
           "choices": [
-            "[C, B, E, D]",
-            "[D, E, B, C]",
-            "[B, C, D, E]",
-            "[C, B, D, E]",
-            "[S, A, D, E]"
+            {
+              "type": "stack",
+              "items": [
+                "C",
+                "B",
+                "E",
+                "D"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "stack",
+              "items": [
+                "D",
+                "E",
+                "B",
+                "C"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "stack",
+              "items": [
+                "B",
+                "C",
+                "D",
+                "E"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "stack",
+              "items": [
+                "C",
+                "B",
+                "D",
+                "E"
+              ],
+              "caption": ""
+            },
+            {
+              "type": "stack",
+              "items": [
+                "S",
+                "A",
+                "D",
+                "E"
+              ],
+              "caption": ""
+            }
           ],
           "answer": 0,
           "explanation": "S 뒤에는 [C, B, A]. A를 꺼낸 후 E, D 순서로 넣어 [C, B, E, D]가 됩니다.",
@@ -827,11 +1001,48 @@ window.COURSES["ai-basics"] = {
           "id": "dfs-7",
           "question": "E까지 꺼내 확인한 직후 스택에 남아 있는 후보와 다음 노드는?",
           "choices": [
-            "[F, B, C] · 다음은 C",
-            "[S, A] · 다음은 A",
-            "[C, B] · 다음은 B",
-            "[B, C] · 다음은 C",
-            "[C, B, E] · 다음은 E"
+            {
+              "type": "stack",
+              "items": [
+                "F",
+                "B",
+                "C"
+              ],
+              "caption": "다음은 C"
+            },
+            {
+              "type": "stack",
+              "items": [
+                "S",
+                "A"
+              ],
+              "caption": "다음은 A"
+            },
+            {
+              "type": "stack",
+              "items": [
+                "C",
+                "B"
+              ],
+              "caption": "다음은 B"
+            },
+            {
+              "type": "stack",
+              "items": [
+                "B",
+                "C"
+              ],
+              "caption": "다음은 C"
+            },
+            {
+              "type": "stack",
+              "items": [
+                "C",
+                "B",
+                "E"
+              ],
+              "caption": "다음은 E"
+            }
           ],
           "answer": 2,
           "explanation": "S·A·D·E를 꺼낸 후 아직 살피지 않은 가지 C, B가 남고 top B를 꺼냅니다.",

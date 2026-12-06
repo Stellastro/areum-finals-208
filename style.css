@@ -111,3 +111,102 @@ pre,textarea{font-size:16px;min-height:230px}
 .code-grid pre{font-size:15px}
 .code-grid textarea{font-size:16px}
 @media(max-width:650px){.water-layout{grid-template-columns:1fr}.lesson h3{font-size:20px}.table-scroll table{font-size:16px}.table-scroll th,.table-scroll td{padding:10px;min-width:115px}.code-grid{grid-template-columns:1fr}.visual-box,.exam-reference{padding:12px}.trace-state{padding:12px}.graph-controls button{font-size:15px;padding:8px 10px}.search-tree{min-width:430px}.lesson-index a{font-size:14px}.lesson-points{font-size:16px}}
+/* v1.4: 빈칸 간격, 그림 보기, 고정 참고 자료 */
+.memory-text{line-height:3.3}
+.memory-text input,.memory-text select{display:inline-block;margin:5px 10px;vertical-align:middle;max-width:calc(100% - 24px);line-height:1.6}
+.options{gap:10px;margin-top:22px}
+.options label{gap:12px;padding:13px 12px;align-items:flex-start;border:1px solid #f0eaf6}
+.options input[type=radio]{width:19px;height:19px;flex-shrink:0;margin-top:6px}
+.option-number{min-width:16px;margin-top:2px}
+.choice-content{display:block;flex:1;min-width:0;line-height:1.9}
+.answer:not(:empty){padding:20px;margin-top:24px;border:1px solid #e8e0f0;background:#fbf8ff;border-radius:8px;line-height:1.9}
+.answer>strong{display:inline-block;margin-right:12px}
+.answer>span{display:inline-block;margin:4px 0}
+.answer p{margin-top:14px}
+.search-tree .node-h{font-size:21px;text-anchor:start;stroke:none;fill:#7e6198}
+.search-tree .edge-cost{font-size:23px;stroke-width:8px;fill:#725389}
+.h-label-bg{fill:#fcfaff;stroke:#e4d8ef;stroke-width:1}
+.exam-mode .workspace-grid,.editor-mode .workspace-grid{grid-template-columns:1fr}
+.exam-mode aside,.editor-mode aside{padding:7px}
+.exam-mode .tabs,.editor-mode .tabs{display:flex;flex-wrap:wrap}
+.exam-mode .tabs button,.editor-mode .tabs button{width:auto;flex:1}
+.exam-mode .aside-title,.editor-mode .aside-title{display:none}
+.exam-layout{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(390px,1.25fr);gap:24px;align-items:start}
+.exam-layout:has(form:first-child){grid-template-columns:1fr}
+.exam-reference{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;margin:0;padding:16px}
+.reference-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.reference-head h3{font-size:18px;margin:0}
+.reference-head button{border:1px solid #d9cce8;border-radius:6px;padding:5px 9px;background:white;color:#82669d;font-size:14px}
+.reference-rules{font-size:14px;color:#8a739c;margin-top:12px}
+.exam-reference .search-tree{min-width:0;max-width:650px}
+.exam-reference .rules{font-size:13px!important}
+.exam-reference .graph-text{font-size:14px}
+.exam-reference .table-scroll table{font-size:13px}
+.ds-choice{display:flex;align-items:flex-start;gap:6px;font-size:15px;color:#79618e;margin:3px 0 7px;width:100%;flex-direction:column}
+.ds-cells{display:flex;gap:0;background:#f6f0fc;border:2px solid #baa2d4;max-width:100%;overflow-x:auto}
+.ds-cell{display:grid;place-items:center;min-width:44px;padding:6px 12px;border-right:1px solid #cbb8de;color:#705584;font-size:17px;font-weight:700}
+.ds-cell:last-child{border:0}
+.is-stack .ds-cells{flex-direction:column;border-top:0;min-width:92px}
+.is-stack .ds-cell{border-right:0;border-bottom:1px solid #cbb8de;padding:3px 16px}
+.ds-direction,.ds-end{font-size:12px;color:#ab94bf;line-height:1.5}
+.ds-caption{font-size:15px;line-height:1.8;margin:4px 0;color:#877394}
+.empty-cell{font-size:13px;font-weight:500}
+.lesson-body{font-size:18px;color:#756981;line-height:1.9;overflow-wrap:anywhere}
+.lesson-body p{white-space:pre-line}
+.lesson-image{margin:24px 0}
+.lesson-image img{max-width:100%;height:auto;border-radius:8px}
+.lesson-image figcaption{margin-top:12px;font-size:15px;color:#9a88aa;text-align:center}
+.developer-link{border:1px solid #e7dfef;border-radius:8px;background:white;color:#806696;padding:8px 13px;font-size:14px}
+/* 개발자 도구 */
+.editor{min-width:0}
+.editor-help{background:#f3edf9;padding:18px 22px;border-radius:9px;color:#79618c}
+.editor-help b{font-size:20px}
+.editor-help p{font-size:15px;line-height:1.9;margin:9px 0 0}
+.editor-actions,.ed-row,.editor-unit,.editor-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0}
+.editor button{border:1px solid #dbcee9;background:white;color:#7d6094;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.6}
+.editor button:disabled{opacity:.35;cursor:default}
+.editor button.active,.editor-tabs button.active{background:#eee4fa;color:#674786;border-color:#b89bce}
+.editor button.primary{background:#9176b9;color:white}
+#editor-status{font-size:14px;color:#8b7a9a;line-height:1.8;min-height:24px;margin:10px 0}
+#editor-status.error{color:#bb6174}
+#editor-errors:not(:empty){background:#faf6fd;padding:14px 20px;border-radius:7px;font-size:14px;color:#956b9b;line-height:1.8}
+.editor-unit label{font-weight:700;color:#84718d}
+.editor-unit select{margin-left:10px}
+.editor select,.editor input:not([type=checkbox]):not([type=radio]):not([type=file]),.editor textarea{border:1px solid #dbd0e8;border-radius:5px;background:#fff;color:#675373;font-size:16px;padding:9px;width:100%;min-width:0;min-height:0}
+.editor select{width:auto;max-width:100%}
+.editor textarea{min-height:90px;resize:vertical;font-family:inherit;line-height:1.8}
+.editor-meta{display:flex;flex-wrap:wrap;gap:16px;align-items:end;border:1px solid #ede5f4;padding:14px;border-radius:8px}
+.editor-meta .ed-field{flex:1;min-width:220px;margin:0}
+.ed-field{display:flex;flex-direction:column;gap:7px;margin:16px 0;color:#927ba3;font-size:14px}
+.ed-field>select{width:100%}
+.ed-check{display:flex;gap:9px;align-items:center;font-size:14px;color:#927aa2;margin:9px 0}
+.ed-check input{accent-color:#9275b4}
+.editor-grid{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+.editor-list{display:grid;gap:7px;max-height:650px;overflow:auto;padding-right:8px;position:sticky;top:15px}
+.editor-list button{font-size:14px;text-align:left;line-height:1.8;overflow-wrap:anywhere}
+#editor-detail{min-width:0;border:1px solid #e9dff1;border-radius:10px;padding:18px;background:white}
+.rich-toolbar{display:flex;flex-wrap:wrap;gap:6px;background:#f7f2fc;border:1px solid #e4d8ef;border-bottom:0;padding:7px;border-radius:6px 6px 0 0}
+.rich-toolbar button{padding:4px 9px;font-size:13px}
+.rich-body{border:1px solid #e4d8ef;border-radius:0 0 6px 6px;padding:15px;min-height:160px;color:#6e5a7c;line-height:1.9;font-size:17px;outline:none}
+.rich-body:focus{border-color:#b396cc}
+.ed-table-wrap{overflow-x:auto;margin:16px 0}
+.ed-table{width:100%;border-collapse:collapse;font-size:14px}
+.ed-table th,.ed-table td{border:1px solid #eadff2;padding:7px;vertical-align:top;min-width:100px;color:#8f78a0}
+.ed-table th{background:#f8f4fc}
+.ed-table .ed-field{margin:0}
+.ed-table textarea{min-width:120px;min-height:70px}
+.ed-table button{font-size:12px;margin:4px 0}
+.ed-table input{min-width:65px!important}
+.ed-image-preview{max-width:100%;max-height:350px;display:block;margin:15px 0}
+.ed-block,.ed-choice{border:1px solid #e8dff1;border-radius:8px;padding:14px 18px;background:#fff;margin:16px 0}
+.ed-choice{background:#fcfaff}
+.ed-question-picks{display:grid;gap:10px;max-height:380px;overflow:auto;margin:15px 0;font-size:14px;color:#927da2}
+.ed-question-picks label{display:flex;align-items:flex-start;gap:10px}
+.editor #editor-work .lesson{margin-top:20px}
+@media(max-width:900px){.exam-layout{grid-template-columns:1fr;gap:18px}.exam-reference{top:5px;z-index:5;max-height:43dvh;box-shadow:0 6px 18px #68517b18}.exam-reference .search-tree{max-height:27dvh;width:100%;min-width:0}.exam-reference .tree-scroll{overflow:visible}.reference-head h3{font-size:16px}.editor-grid{grid-template-columns:1fr}.editor-list{position:static;max-height:200px;grid-template-columns:repeat(2,minmax(0,1fr))}.editor-meta .ed-field{min-width:100%}.ed-table th,.ed-table td{min-width:95px}}
+@media(max-width:520px){.developer-link{font-size:12px;padding:6px}.memory-text input,.memory-text select{margin:7px 8px}.options label{padding:12px 9px;gap:8px}.editor-unit label{display:grid;width:100%;gap:8px}.editor-unit select{margin:0}.editor .ed-row{gap:6px}.exam-mode .tabs button,.editor-mode .tabs button{font-size:13px;flex-basis:40%}.editor-list{grid-template-columns:1fr 1fr}#editor-detail{padding:12px}.ds-cell{min-width:38px;padding:5px 9px}}
+.weighted-tree .node-name{font-size:27px}
+.weighted-tree .node-h{font-size:26px}
+.weighted-tree .edge-cost{font-size:27px}
+@media(max-width:900px){.exam-reference>.reference-head{position:sticky;top:-12px;background:#fcfaff;z-index:1;padding:5px 0}.exam-reference #reference-body>.rules{display:none}}
+@media(min-width:901px){.options:has(.ds-choice){grid-template-columns:repeat(2,minmax(0,1fr))}}
