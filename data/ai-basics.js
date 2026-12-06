@@ -1,6 +1,6 @@
 // 프라하 과목 자료
 window.COURSES["ai-basics"] = {
-  "notice": "학습 범위: 코딩 기초 · 탐색 · 기계학습 1~3",
+  "notice": "학습 범위: 코딩 기초 · 자료형 · 탐색 · 기계학습 1~3",
   "units": [
     {
       "id": "coding",
@@ -56,8 +56,538 @@ window.COURSES["ai-basics"] = {
       "papers": []
     },
     {
+      "id": "data-types",
+      "title": "1. 자료형",
+      "description": "리스트·딕셔너리·집합 만들기와 다루기",
+      "lessons": [
+        {
+          "title": "리스트·딕셔너리·집합",
+          "body": "여러 값을 묶는 기본 자료형이다. 저장하는 모양과 값을 찾는 기준이 다르다.",
+          "type": "table",
+          "columns": [
+            "자료형",
+            "특징",
+            "예시"
+          ],
+          "rows": [
+            [
+              "리스트 list",
+              "순서가 있고 같은 값을 여러 번 저장할 수 있다.",
+              "['국어', '수학', '국어']"
+            ],
+            [
+              "딕셔너리 dict",
+              "키와 값을 짝지어 저장하고 키로 찾는다.",
+              "{'국어': 90, '수학': 80}"
+            ],
+            [
+              "집합 set",
+              "중복을 저장하지 않으며 위치 순서를 보장하지 않는다.",
+              "{'운동', '게임'}"
+            ]
+          ]
+        },
+        {
+          "title": "리스트 만들기",
+          "body": "대괄호 안에 값을 쉼표로 나열해 리스트를 만든다. 빈 리스트는 []다. 한 리스트 안에 여러 종류의 값을 담을 수 있다.",
+          "type": "code",
+          "code": "subjects = ['국어', '수학', '영어']\nempty = []\nprint(subjects)\nprint(len(subjects))  # 3"
+        },
+        {
+          "title": "리스트 인덱싱과 값 바꾸기",
+          "body": "위치 번호는 0부터 시작한다. 음수 인덱스 −1은 마지막 값이다. 선택한 위치에 새 값을 대입하면 그 원소가 바뀐다.",
+          "type": "code",
+          "code": "subjects = ['국어', '수학', '영어']\nprint(subjects[0])   # 국어\nprint(subjects[-1])  # 영어\nsubjects[1] = '정보'\nprint(subjects)      # ['국어', '정보', '영어']",
+          "bullets": [
+            "원소가 3개면 양수 인덱스는 0·1·2다. subjects[3]은 범위를 벗어나 IndexError가 난다."
+          ]
+        },
+        {
+          "title": "리스트 범위 선택",
+          "body": "리스트[시작:끝]은 시작 위치부터 끝 위치 직전까지 고른다. 시작이나 끝을 생략하면 각각 맨 앞이나 맨 뒤까지를 뜻한다.",
+          "type": "code",
+          "code": "numbers = [10, 20, 30, 40, 50]\nprint(numbers[1:4])  # [20, 30, 40]\nprint(numbers[:2])   # [10, 20]\nprint(numbers[3:])   # [40, 50]",
+          "bullets": [
+            "끝 위치는 포함하지 않는다. pandas의 iloc 위치 범위도 같은 규칙을 따른다."
+          ]
+        },
+        {
+          "title": "리스트에 넣기 · append, insert, extend",
+          "body": "append는 값 하나를 맨 뒤에 넣고, insert는 지정한 위치 앞에 넣는다. extend는 다른 묶음의 원소를 하나씩 이어 붙인다.",
+          "type": "code",
+          "code": "subjects = ['국어', '수학']\nsubjects.append('영어')\nsubjects.insert(1, '정보')\nsubjects.extend(['과학', '체육'])\nprint(subjects)\n# ['국어', '정보', '수학', '영어', '과학', '체육']",
+          "bullets": [
+            "append([1, 2])는 리스트 하나를 원소로 넣고, extend([1, 2])는 1과 2를 각각 넣는다."
+          ]
+        },
+        {
+          "title": "리스트에서 빼기 · remove, pop, del",
+          "body": "remove는 지정한 값과 같은 첫 원소를 지운다. pop은 위치로 골라 지우면서 그 값을 반환하고, 위치를 생략하면 마지막 값을 꺼낸다. del은 지정한 위치를 삭제한다.",
+          "type": "code",
+          "code": "numbers = [10, 20, 10, 30]\nnumbers.remove(10)       # 첫 10만 삭제\nlast = numbers.pop()     # 마지막 값 30을 꺼냄\nprint(last)              # 30\nprint(numbers)           # [20, 10]\nfirst = numbers.pop(0)   # 위치 0의 값 20을 꺼냄\ndel numbers[0]          # 남은 10 삭제\nprint(numbers)           # []",
+          "bullets": [
+            "remove에 없는 값을 지정하면 ValueError, 빈 리스트에서 pop을 호출하면 IndexError가 난다."
+          ]
+        },
+        {
+          "title": "리스트 정렬 · sort와 sorted",
+          "body": "sort()는 원래 리스트를 정렬하고 None을 반환한다. sorted()는 정렬된 새 리스트를 만들며 원래 리스트를 바꾸지 않는다. reverse=True는 내림차순이다.",
+          "type": "code",
+          "code": "numbers = [30, 10, 20]\nordered = sorted(numbers)\nprint(ordered)                  # [10, 20, 30]\nprint(numbers)                  # [30, 10, 20]\nresult = numbers.sort()\nprint(numbers)                  # [10, 20, 30]\nprint(result)                   # None\nnumbers.sort(reverse=True)\nprint(numbers)                  # [30, 20, 10]",
+          "bullets": [
+            "numbers = numbers.sort()로 쓰면 numbers에 리스트 대신 None이 저장된다."
+          ]
+        },
+        {
+          "title": "딕셔너리 만들기와 키로 찾기",
+          "body": "중괄호 안에 키: 값 형태로 저장한다. 빈 딕셔너리는 {}다. 딕셔너리[키]는 그 키에 연결된 값을 찾는다. 같은 키를 다시 쓰면 값이 바뀌므로 키는 중복 저장되지 않는다.",
+          "type": "code",
+          "code": "scores = {'국어': 90, '수학': 80}\nempty = {}\nprint(scores['국어'])   # 90\nprint('수학' in scores) # True, 키가 있는지 확인"
+        },
+        {
+          "title": "딕셔너리 값 추가·수정·삭제",
+          "body": "새 키에 대입하면 항목이 추가되고, 기존 키에 대입하면 값이 수정된다. del은 키의 항목을 지우고, pop(키)은 지운 값을 반환한다.",
+          "type": "code",
+          "code": "scores = {'국어': 90, '수학': 80}\nscores['영어'] = 85      # 새 항목 추가\nscores['수학'] = 95      # 기존 값 수정\ndel scores['영어']       # 키로 삭제\nvalue = scores.pop('국어')\nprint(value)             # 90\nprint(scores)            # {'수학': 95}"
+        },
+        {
+          "title": "키·값·키와 값 꺼내기",
+          "body": "keys()는 키, values()는 값, items()는 키와 값의 짝을 확인할 때 쓴다. list(...)로 감싸면 리스트 형태로 볼 수 있다.",
+          "type": "code",
+          "code": "menu = {'김밥': 3000, '우동': 5000}\nprint(list(menu.keys()))    # ['김밥', '우동']\nprint(list(menu.values()))  # [3000, 5000]\nprint(list(menu.items()))   # [('김밥', 3000), ('우동', 5000)]\n\nfor name, price in menu.items():\n    print(name, price)",
+          "bullets": [
+            "keys·values·items 자체의 반환값은 보기 객체이며, 위 코드는 list로 바꿔 출력한 예시다."
+          ]
+        },
+        {
+          "title": "없는 키와 중첩된 자료 찾기",
+          "body": "dict[키]에 없는 키를 쓰면 KeyError가 난다. get(키, 기본값)을 쓰면 키가 없을 때 기본값을 받을 수 있다. 값이 다시 리스트나 딕셔너리라면 대괄호를 이어서 안쪽 값을 찾는다.",
+          "type": "code",
+          "code": "student = {'이름': '가람', '성적': {'국어': 90}, '과목': ['국어', '수학']}\nprint(student['성적']['국어'])  # 90\nprint(student['과목'][1])       # 수학\nprint(student.get('나이', 0))   # 0",
+          "bullets": [
+            "딕셔너리의 정수 키 0과 리스트의 위치 0은 의미가 다르다. 딕셔너리는 항상 키로 찾는다."
+          ]
+        },
+        {
+          "title": "집합 만들기 · 중복과 순서",
+          "body": "빈 집합은 set()으로 만든다. {}는 빈 딕셔너리이므로 구분해야 한다. 집합은 같은 원소를 중복 저장하지 않으며, 위치 인덱스로 값을 찾지 않는다.",
+          "type": "code",
+          "code": "tasks = {'운동', '숙제', '운동'}\nempty = set()\nprint(len(tasks))           # 2\nprint('운동' in tasks)      # True\nprint(set([1, 1, 2, 3]))   # 원소는 1, 2, 3",
+          "bullets": [
+            "집합을 출력할 때 원소 순서는 보장되지 않는다. tasks[0]처럼 위치로 선택할 수 없다."
+          ]
+        },
+        {
+          "title": "집합에 넣고 빼기 · add, remove, discard",
+          "body": "add는 원소 하나를 넣는다. 이미 있는 원소를 다시 넣어도 개수는 늘지 않는다. remove는 지정한 원소를 지우고, discard는 없는 원소를 지정해도 오류 없이 넘어간다.",
+          "type": "code",
+          "code": "tasks = set()\ntasks.add('운동')\ntasks.add('숙제')\ntasks.add('게임')\ntasks.add('게임')\ntasks.remove('숙제')\ntasks.discard('쉬기')\nprint(len(tasks))       # 2\nprint(sorted(tasks))    # ['게임', '운동']",
+          "bullets": [
+            "없는 원소에 remove를 쓰면 KeyError가 난다. sorted(tasks)는 정렬한 새 리스트이며 집합에 위치 순서를 부여하는 것은 아니다."
+          ]
+        },
+        {
+          "title": "값을 찾고 바꾸는 기준",
+          "body": "자료형에 따라 같은 대괄호·메서드라도 의미가 달라진다.",
+          "type": "table",
+          "columns": [
+            "작업",
+            "리스트",
+            "딕셔너리",
+            "집합"
+          ],
+          "rows": [
+            [
+              "빈 자료 만들기",
+              "[]",
+              "{}",
+              "set()"
+            ],
+            [
+              "추가",
+              "a.append('국어')",
+              "d['국어'] = 90",
+              "s.add('국어')"
+            ],
+            [
+              "찾기",
+              "a[0]",
+              "d['국어']",
+              "'국어' in s"
+            ],
+            [
+              "삭제",
+              "a.remove(값) / a.pop(위치)",
+              "del d[키] / d.pop(키)",
+              "s.remove(값) / s.discard(값)"
+            ],
+            [
+              "기준",
+              "위치와 순서",
+              "키와 값",
+              "원소의 포함 여부"
+            ],
+            [
+              "정렬",
+              "a.sort() / sorted(a)",
+              "키로 찾는 것이 기본",
+              "위치 순서 없음"
+            ]
+          ]
+        }
+      ],
+      "memory": [
+        {
+          "parts": [
+            "빈 리스트는 ",
+            {
+              "answer": "[]",
+              "type": "text"
+            },
+            "로 만든다."
+          ],
+          "explanation": "리스트는 순서가 있고 중복을 허용한다."
+        },
+        {
+          "parts": [
+            "리스트의 첫 위치 번호는 ",
+            {
+              "answer": "0",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "마지막 원소는 인덱스 −1로 고를 수 있다."
+        },
+        {
+          "parts": [
+            "리스트 맨 뒤에 원소 하나를 넣는 메서드는 ",
+            {
+              "answer": "append",
+              "type": "text"
+            },
+            "다."
+          ],
+          "explanation": "a.append(값)으로 호출한다."
+        },
+        {
+          "parts": [
+            "리스트에서 원소를 꺼내 반환하는 메서드는 ",
+            {
+              "answer": "pop",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "위치를 생략하면 마지막 원소를 꺼낸다."
+        },
+        {
+          "parts": [
+            "원래 리스트를 정렬하는 sort()의 반환값은 ",
+            {
+              "answer": "None",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "sorted는 정렬된 새 리스트를 반환한다."
+        },
+        {
+          "parts": [
+            "딕셔너리는 위치 대신 ",
+            {
+              "answer": "키",
+              "type": "text"
+            },
+            "로 값을 찾는다."
+          ],
+          "explanation": "d[키]로 해당 값을 꺼낸다."
+        },
+        {
+          "parts": [
+            "딕셔너리의 키와 값의 짝은 ",
+            {
+              "answer": "items",
+              "type": "text"
+            },
+            "()로 확인한다."
+          ],
+          "explanation": "keys는 키, values는 값을 확인한다."
+        },
+        {
+          "parts": [
+            "빈 집합을 만드는 코드는 ",
+            {
+              "answer": "set()",
+              "type": "text"
+            },
+            "이다."
+          ],
+          "explanation": "{}는 빈 딕셔너리다."
+        },
+        {
+          "parts": [
+            "집합에 원소를 넣는 메서드는 ",
+            {
+              "answer": "add",
+              "type": "text"
+            },
+            "다."
+          ],
+          "explanation": "이미 있는 원소를 다시 넣어도 개수는 늘지 않는다."
+        },
+        {
+          "parts": [
+            "없는 집합 원소를 지정해도 오류 없이 넘어가는 삭제 메서드는 ",
+            {
+              "answer": "discard",
+              "type": "text"
+            },
+            "다."
+          ],
+          "explanation": "remove는 없는 원소를 지정하면 KeyError다."
+        }
+      ],
+      "questions": [
+        {
+          "id": "types-1",
+          "question": "리스트의 특징으로 옳은 것은?",
+          "choices": [
+            "순서가 있고 같은 값을 여러 번 저장할 수 있다",
+            "원소가 자동으로 중복 제거된다",
+            "키와 값의 쌍만 저장할 수 있다",
+            "위치로 찾을 수 없다",
+            "한 번 만들면 원소를 바꿀 수 없다"
+          ],
+          "answer": 0,
+          "explanation": "리스트는 순서가 있는 자료형이며 중복 원소와 값 변경을 허용한다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "types-2",
+          "question": "빈 집합을 만드는 코드는?",
+          "choices": [
+            "None",
+            "set()",
+            "{}",
+            "[]",
+            "{'국어': 90}"
+          ],
+          "answer": 1,
+          "explanation": "{}는 빈 딕셔너리, []는 빈 리스트다. 빈 집합은 set()으로 만든다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "types-3",
+          "question": "a=['국어','수학']의 맨 뒤에 영어를 원소 하나로 추가하는 코드는?",
+          "choices": [
+            "a['영어']=0",
+            "a.add('영어')",
+            "a.append('영어')",
+            "a.remove('영어')",
+            "a.pop('영어')"
+          ],
+          "answer": 2,
+          "explanation": "리스트 맨 뒤에 값 하나를 넣는 메서드는 append다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "types-4",
+          "question": "a=['국어','수학','영어']일 때 a[0]의 값은?",
+          "choices": [
+            "영어",
+            "0",
+            "오류",
+            "국어",
+            "수학"
+          ],
+          "answer": 3,
+          "explanation": "리스트 위치는 0부터 시작한다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "types-5",
+          "question": "a=[10,20,30]일 때 a[-1]의 값은?",
+          "choices": [
+            "10",
+            "20",
+            "-1",
+            "오류",
+            "30"
+          ],
+          "answer": 4,
+          "explanation": "음수 인덱스 −1은 마지막 원소다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "types-6",
+          "question": "scores={'국어':90,'수학':80}에서 국어 점수를 찾는 코드는?",
+          "choices": [
+            "scores['국어']",
+            "scores[0]",
+            "scores['90']",
+            "scores.keys('국어')",
+            "scores[90]"
+          ],
+          "answer": 0,
+          "explanation": "딕셔너리는 위치가 아니라 키로 값을 찾는다.",
+          "difficulty": "하"
+        },
+        {
+          "id": "types-7",
+          "question": "a=[10,20,10]에서 a.remove(10)을 실행한 뒤 a.pop(0)을 실행했다. pop이 반환한 값과 남은 a는?",
+          "choices": [
+            "None / []",
+            "20 / [10]",
+            "10 / [20]",
+            "10 / [20,10]",
+            "20 / [10,10]"
+          ],
+          "answer": 1,
+          "explanation": "remove는 첫 10을 지워 [20,10]으로 만들고, pop(0)은 20을 꺼내 [10]을 남긴다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "types-8",
+          "question": "a=[3,1,2]; b=a.sort()를 실행했다. a와 b는?",
+          "choices": [
+            "None / [1,2,3]",
+            "[3,1,2] / None",
+            "[1,2,3] / None",
+            "[3,1,2] / [1,2,3]",
+            "[1,2,3] / [1,2,3]"
+          ],
+          "answer": 2,
+          "explanation": "sort는 원래 리스트를 정렬하며 반환값은 None이다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "types-9",
+          "question": "d={'국어':90}; d['국어']=95; d['수학']=80을 실행한 결과는?",
+          "choices": [
+            "{'국어':[90,95],'수학':80}",
+            "{'국어':95}",
+            "같은 키를 써서 오류가 난다",
+            "{'국어':95,'수학':80}",
+            "{'국어':90,'수학':80}"
+          ],
+          "answer": 3,
+          "explanation": "같은 키에 대입하면 값이 수정되고 새 키에 대입하면 항목이 추가된다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "types-10",
+          "question": "딕셔너리의 키·값·키와 값의 짝을 각각 확인하는 메서드는?",
+          "choices": [
+            "values() / keys() / items()",
+            "items() / keys() / values()",
+            "append() / pop() / add()",
+            "keys() / items() / values()",
+            "keys() / values() / items()"
+          ],
+          "answer": 4,
+          "explanation": "keys는 키, values는 값, items는 키와 값의 짝이다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "types-11",
+          "question": "d={'성적':{'국어':90,'영어':85}}일 때 d['성적']['영어']는?",
+          "choices": [
+            "85",
+            "90",
+            "영어",
+            "성적",
+            "오류"
+          ],
+          "answer": 0,
+          "explanation": "바깥 키 성적으로 안쪽 딕셔너리를 찾고 영어 키의 값 85를 꺼낸다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "types-12",
+          "question": "s={'운동','숙제','운동'}에 s.add('운동')을 실행한 뒤 len(s)는?",
+          "choices": [
+            "출력 순서에 따라 달라진다",
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "answer": 1,
+          "explanation": "집합은 같은 원소를 중복 저장하지 않는다.",
+          "difficulty": "중"
+        },
+        {
+          "id": "types-13",
+          "question": "s={'운동'}에 s.discard('숙제')를 실행했다. 결과는?",
+          "choices": [
+            "s에 '숙제'가 추가된다",
+            "s가 None으로 바뀐다",
+            "오류 없이 s는 {'운동'}을 유지한다",
+            "KeyError가 난다",
+            "s가 빈 집합이 된다"
+          ],
+          "answer": 2,
+          "explanation": "discard는 없는 원소를 지정해도 오류가 나지 않는다. remove는 없는 원소를 지정하면 KeyError다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "types-14",
+          "question": "a=[10,30]; a.insert(1,20); del a[0]을 실행한 뒤 a[0:2]는?",
+          "choices": [
+            "[20]",
+            "[30]",
+            "[10,20,30]",
+            "[20,30]",
+            "[10,20]"
+          ],
+          "answer": 3,
+          "explanation": "insert 뒤 [10,20,30]이 되고 첫 원소를 지우면 [20,30]이다. 슬라이스 끝 위치 2는 포함하지 않는다.",
+          "difficulty": "상"
+        },
+        {
+          "id": "types-15",
+          "question": "d={'국어':[80,90],'수학':[70,85]}에서 국어 점수 중 두 번째 값을 찾는 코드는?",
+          "choices": [
+            "d[1]['국어']",
+            "d['국어'][2]",
+            "d['수학'][1]",
+            "d['국어'][0]",
+            "d['국어'][1]"
+          ],
+          "answer": 4,
+          "explanation": "국어 키로 리스트를 찾은 뒤 위치 1의 두 번째 값 90을 꺼낸다.",
+          "difficulty": "상"
+        }
+      ],
+      "papers": [
+        {
+          "title": "자료형",
+          "model": "",
+          "algorithm": "bfs",
+          "questionIds": [
+            "types-1",
+            "types-2",
+            "types-3",
+            "types-4",
+            "types-5",
+            "types-6",
+            "types-7",
+            "types-8",
+            "types-9",
+            "types-10",
+            "types-11",
+            "types-12",
+            "types-13",
+            "types-14",
+            "types-15"
+          ]
+        }
+      ]
+    },
+    {
       "id": "search",
-      "title": "1. 탐색 — 기초",
+      "title": "2. 탐색 - 기초",
       "description": "상태와 트리, 맹목적 탐색, 정보 이용 탐색",
       "lessons": [
         {
@@ -1146,7 +1676,7 @@ window.COURSES["ai-basics"] = {
     },
     {
       "id": "search-code",
-      "title": "2. 탐색 — 코드와 시각화",
+      "title": "2. 탐색 - 코드와 시각화",
       "description": "1부 matplotlib · 2부 BestFS · 3부 A* — 서울에서 독도까지",
       "lessons": [
         {
@@ -2799,7 +3329,7 @@ window.COURSES["ai-basics"] = {
           "type": "code",
           "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    '학생번호': range(1, 13),\n    '공부시간': [1, 2, None, 4, 5, 6, 7, 8, 9, 10, 11, 120],\n    '출석률': [60, 65, 70, 75, None, 85, 88, 90, 92, 95, 97, 99],\n    '점수': [40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]\n})\nprint(df)",
           "bullets": [
-            "pandas는 표의 확인·행 삭제·열 선택·사분위 계산을 맡는다. 결측치 대치와 정규화는 scikit-learn의 필요한 도구만 from ... import ...로 불러온다."
+            "표의 확인·결측치 채우기·조건 선택은 pandas로 처리한다. 자료 분리와 정규화·모델 학습은 필요한 sklearn 도구를 불러온다."
           ]
         },
         {
@@ -2835,33 +3365,31 @@ window.COURSES["ai-basics"] = {
         },
         {
           "title": "평균으로 결측치 메우기",
-          "body": "SimpleImputer(strategy='mean')는 각 입력 열의 평균으로 그 열의 결측치를 대체한다. 평균은 결측치가 아닌 훈련 값으로 구한다.",
+          "body": "df['열'].mean()으로 결측치가 아닌 값들의 평균을 구하고, fillna(평균)로 빈 값을 채운다. 테스트 자료에도 훈련 자료에서 구한 평균을 사용한다.",
           "type": "code",
-          "code": "from sklearn.impute import SimpleImputer\n\nmean_imputer = SimpleImputer(strategy='mean')\nmean_train = mean_imputer.fit_transform(X_train)\nmean_test = mean_imputer.transform(X_test)\nprint(mean_imputer.statistics_)  # 훈련 열별 평균: [20.125, 83.0]",
+          "code": "mean_train = X_train.copy()\nmean_test = X_test.copy()\nfor column in X_train.columns:\n    average = X_train[column].mean()\n    mean_train[column] = mean_train[column].fillna(average)\n    mean_test[column] = mean_test[column].fillna(average)\n\nprint(X_train['공부시간'].mean())  # 20.125\nprint(mean_train.isna().sum())     # 두 열 모두 0",
           "bullets": [
-            "fit_transform은 훈련 자료에서 평균을 구하고 그 기준으로 변환한다. 테스트 자료에는 transform만 적용한다.",
-            "이 예제의 훈련 공부시간 평균은 큰 값 120의 영향을 받아 20.125다. 평균 대치가 항상 적절한 것은 아니다."
+            "한 열만 처리하면 mean_train['공부시간'] = mean_train['공부시간'].fillna(X_train['공부시간'].mean())처럼 쓸 수 있다.",
+            "공부시간 평균에는 큰 값 120의 영향이 들어간다. 평균으로 채우는 것이 항상 적절한 것은 아니다."
           ]
         },
         {
           "title": "중앙값으로 결측치 메우기",
-          "body": "strategy='median'은 열별 중앙값을 사용한다. 중앙값은 정렬한 자료의 가운데 값이므로 큰 이상치의 영향을 평균보다 덜 받는다. 이후 예제는 중앙값으로 대치한 결과를 사용한다.",
+          "body": "median()으로 중앙값을 구해 fillna에 넣는다. 중앙값은 정렬한 자료의 가운데 값이므로 큰 값의 영향을 평균보다 덜 받는다. 뒤의 예제는 중앙값으로 빈 값을 채운 자료를 사용한다.",
           "type": "code",
-          "code": "from sklearn.impute import SimpleImputer\n\nimputer = SimpleImputer(strategy='median')\nX_train_filled = pd.DataFrame(\n    imputer.fit_transform(X_train), columns=X_train.columns, index=X_train.index\n)\nX_test_filled = pd.DataFrame(\n    imputer.transform(X_test), columns=X_test.columns, index=X_test.index\n)\nprint(imputer.statistics_)       # [6.5, 86.5]\nprint(X_train_filled.isna().sum()) # 각 열의 결측치 수 0",
+          "code": "X_train_filled = X_train.copy()\nX_test_filled = X_test.copy()\nfor column in X_train.columns:\n    middle = X_train[column].median()\n    X_train_filled[column] = X_train_filled[column].fillna(middle)\n    X_test_filled[column] = X_test_filled[column].fillna(middle)\n\nprint(X_train['공부시간'].median())  # 6.5\nprint(X_train['출석률'].median())    # 86.5\nprint(X_train_filled.isna().sum())    # 두 열 모두 0",
           "bullets": [
-            "SimpleImputer의 기본 반환값은 배열이다. DataFrame으로 감싸 원래 열 이름과 행 index를 유지한다.",
-            "테스트 자료의 중앙값을 따로 구하지 않는다. 훈련에서 학습한 같은 imputer를 재사용한다."
+            "훈련 자료의 중앙값을 구해 훈련·테스트의 같은 열에 사용한다."
           ]
         },
         {
-          "title": "이상치 보정 · 사분위 범위 IQR",
-          "body": "Q1은 25% 지점, Q3은 75% 지점의 값이고 IQR=Q3−Q1이다. 여기서는 Q1−1.5×IQR보다 작거나 Q3+1.5×IQR보다 큰 값을 이상치 후보로 본다. 경계 밖의 값을 하한·상한으로 바꾸는 클리핑 방법을 사용한다.",
+          "title": "이상치 보정 · 사분위와 조건 선택",
+          "body": "공부시간을 작은 값부터 정렬했을 때 25% 지점의 값이 Q1, 75% 지점의 값이 Q3다. IQR=Q3−Q1로 구한다. 아래쪽 경계는 Q1−1.5×IQR, 위쪽 경계는 Q3+1.5×IQR이다. 경계 밖의 값을 loc으로 골라 경계값으로 바꾼다.",
           "type": "code",
-          "code": "q1 = X_train_filled.quantile(0.25)\nq3 = X_train_filled.quantile(0.75)\niqr = q3 - q1\nlower = q1 - 1.5 * iqr\nupper = q3 + 1.5 * iqr\n\nX_train_fixed = X_train_filled.clip(lower=lower, upper=upper, axis=1)\nX_test_fixed = X_test_filled.clip(lower=lower, upper=upper, axis=1)\nprint(lower)\nprint(upper)\n# 공부시간: Q1=5, Q3=8, IQR=3, 경계 [0.5, 12.5]\n# 훈련 자료의 공부시간 120은 상한 12.5로 보정",
+          "code": "Q1 = X_train_filled['공부시간'].quantile(0.25)\nQ3 = X_train_filled['공부시간'].quantile(0.75)\nIQR = Q3 - Q1\nlower = Q1 - 1.5 * IQR\nupper = Q3 + 1.5 * IQR\nprint(Q1, Q3, lower, upper)  # 5.0, 8.0, 0.5, 12.5\n\nX_train_fixed = X_train_filled.copy()\nX_test_fixed = X_test_filled.copy()\nX_train_fixed.loc[X_train_fixed['공부시간'] > upper, '공부시간'] = upper\nX_train_fixed.loc[X_train_fixed['공부시간'] < lower, '공부시간'] = lower\nX_test_fixed.loc[X_test_fixed['공부시간'] > upper, '공부시간'] = upper\nX_test_fixed.loc[X_test_fixed['공부시간'] < lower, '공부시간'] = lower",
           "bullets": [
-            "사분위와 경계값은 훈련 자료에서만 구한다. 테스트 자료에도 같은 경계를 적용한다.",
-            "clip의 axis=1은 lower·upper의 열별 경계값을 열 이름에 맞춰 적용한다는 뜻이다. 행을 삭제하는 작업은 아니다.",
-            "IQR 규칙은 이상치를 살피는 기준이다. 큰 값이 실제 중요한 사례일 수도 있으므로 무조건 오류로 간주하지 않는다. IQR=0인 열에는 이 규칙이 과도하게 적용될 수 있어 분포 확인이 필요하다."
+            "quantile(0.25)와 quantile(0.75)로 두 사분위 값을 구한다. 여기서는 공부시간 120이 상한 12.5로 바뀐다.",
+            "경계값도 훈련 자료에서 구한 뒤 테스트에 그대로 적용한다. 행을 지우는 것이 아니라 조건에 해당하는 값만 바꾼다."
           ]
         },
         {
@@ -2876,19 +3404,8 @@ window.COURSES["ai-basics"] = {
           ]
         },
         {
-          "title": "속성 자동 선택 · SelectKBest",
-          "body": "필요한 속성이 정해져 있으면 열 이름으로 선택한다. 여러 후보 중 통계적 기준으로 일부를 고를 때는 SelectKBest를 사용할 수 있다. f_regression은 각 특성과 연속 목표의 선형 연관성에 점수를 주며, k=1은 점수가 높은 특성 하나를 고르는 설정이다.",
-          "type": "code",
-          "code": "from sklearn.feature_selection import SelectKBest, f_regression\n\nselector = SelectKBest(score_func=f_regression, k=1)\nX_train_selected = selector.fit_transform(X_train_scaled, y_train)\nX_test_selected = selector.transform(X_test_scaled)\nselected_columns = X_train_scaled.columns[selector.get_support()]\nprint(selected_columns.tolist())  # ['출석률']\nprint(X_train_selected.shape, X_test_selected.shape)  # (9, 1), (3, 1)",
-          "bullets": [
-            "선택 기준도 X_train과 y_train으로만 학습한다. 테스트에는 같은 selector의 transform만 적용한다.",
-            "get_support()는 선택한 열을 True로 표시한다. 선택 결과가 원인·결과나 최적의 특성 조합을 보장하지는 않는다.",
-            "이 코드는 자동 선택 연습이다. 뒤의 그래프는 두 특성의 관계를 함께 보기 위해 X_train_fixed를 사용한다."
-          ]
-        },
-        {
-          "title": "전처리에서 지켜야 할 기준",
-          "body": "평가용 자료를 미리 들여다보고 기준을 정하는 것을 데이터 누출(data leakage)이라고 한다.",
+          "title": "훈련 자료에서 기준 구하기",
+          "body": "평균·중앙값·사분위·최소·최대는 훈련 자료에서 구한다. 테스트 자료에는 같은 기준을 사용한다.",
           "type": "table",
           "columns": [
             "작업",
@@ -2897,9 +3414,9 @@ window.COURSES["ai-basics"] = {
           ],
           "rows": [
             [
-              "결측치 대치",
-              "평균·중앙값 학습 후 변환",
-              "훈련 기준으로 변환"
+              "결측치 채우기",
+              "열의 평균·중앙값을 구해 fillna에 사용",
+              "훈련에서 구한 값으로 fillna"
             ],
             [
               "IQR 보정",
@@ -3001,14 +3518,14 @@ window.COURSES["ai-basics"] = {
               "해당 열을 제외한 새 표"
             ],
             [
-              "평균·중앙값 대치",
-              "SimpleImputer(strategy='mean' 또는 'median')",
-              "훈련 자료에서 기준 학습"
+              "평균·중앙값으로 채우기",
+              "df['열'].fillna(df['열'].mean()) / median()",
+              "열의 빈 값만 채움"
             ],
             [
-              "IQR 경계값 보정",
-              "quantile(0.25), quantile(0.75), clip(...)",
-              "훈련 경계로 값을 제한"
+              "사분위 경계로 보정",
+              "quantile로 경계 계산 → loc 조건 대입",
+              "경계 밖의 값만 변경"
             ],
             [
               "최대최소 정규화",
@@ -3017,8 +3534,8 @@ window.COURSES["ai-basics"] = {
             ],
             [
               "속성 선택",
-              "df[['공부시간', '출석률']] / SelectKBest(...)",
-              "열 이름 선택 또는 훈련 자료로 기준 학습"
+              "df[['공부시간', '출석률']]",
+              "사용할 입력 열 선택"
             ]
           ]
         }
@@ -3059,18 +3576,14 @@ window.COURSES["ai-basics"] = {
         },
         {
           "parts": [
-            "평균 대치는 strategy=",
+            "평균으로 빈 값을 채울 때 df['공부시간'].fillna(df['공부시간'].",
             {
-              "answer": "'mean'",
-              "type": "text",
-              "accept": [
-                "\"mean\"",
-                "mean"
-              ]
+              "answer": "mean",
+              "type": "text"
             },
-            "을 사용한다."
+            "())을 사용할 수 있다."
           ],
-          "explanation": "SimpleImputer의 mean은 열별 평균, median은 중앙값이다."
+          "explanation": "중앙값으로 채우려면 mean 대신 median을 쓴다."
         },
         {
           "parts": [
@@ -3212,16 +3725,16 @@ window.COURSES["ai-basics"] = {
         },
         {
           "id": "ml-prep-6",
-          "question": "숫자 열의 결측치를 열별 평균으로 대치하는 설정은?",
+          "question": "df['공부시간']의 결측치를 같은 열의 평균으로 채우는 코드는?",
           "choices": [
-            "SimpleImputer(strategy='mean')",
-            "SimpleImputer(strategy='median')",
-            "MinMaxScaler()",
-            "train_test_split()",
-            "KMeans(n_clusters=3)"
+            "df['공부시간'].fillna(df['공부시간'].mean())",
+            "df['공부시간'].dropna(axis=1)",
+            "df['공부시간'].fillna(df['공부시간'].max())",
+            "df['공부시간'].sort_values()",
+            "df.drop(columns=['공부시간'])"
           ],
           "answer": 0,
-          "explanation": "mean은 평균, median은 중앙값이다.",
+          "explanation": "mean으로 평균을 구하고 fillna에 넣으면 결측치인 값만 평균으로 채운다.",
           "difficulty": "하"
         },
         {
@@ -3240,21 +3753,21 @@ window.COURSES["ai-basics"] = {
         },
         {
           "id": "ml-prep-8",
-          "question": "imputer와 scaler를 테스트 자료에 적용하는 올바른 방법은?",
+          "question": "결측치를 메울 평균과 정규화의 최소·최대를 구하는 올바른 기준은?",
           "choices": [
-            "분리 전에 모든 자료로 기준을 학습한다",
-            "테스트 정답을 특성에 합쳐 변환한다",
-            "훈련 자료에 fit_transform, 테스트 자료에 transform을 적용한다",
-            "훈련·테스트 각각에 fit_transform을 적용한다",
-            "테스트 자료로 평균을 정한 뒤 훈련에 적용한다"
+            "분리 전에 모든 정답을 입력 열에 합친다",
+            "기준값은 필요 없이 모든 값을 무조건 0으로 바꾼다",
+            "훈련 자료에서 구한 기준을 테스트 자료에도 그대로 사용한다",
+            "훈련·테스트 각각의 기준을 따로 구한다",
+            "테스트 자료의 평균만 훈련 자료에 적용한다"
           ],
           "answer": 2,
-          "explanation": "기준은 훈련 자료에서만 학습하고 테스트에는 같은 기준으로 변환한다.",
+          "explanation": "훈련 자료에서 구한 평균·최소·최대를 사용한다. 테스트 자료를 보고 기준을 다시 정하지 않는다.",
           "difficulty": "중"
         },
         {
           "id": "ml-prep-9",
-          "question": "Q1=20, Q3=40인 열에서 1.5×IQR 경계를 사용한다. 값 100을 상한으로 클리핑하면?",
+          "question": "Q1=20, Q3=40인 열에서 1.5×IQR 경계를 사용한다. 값 100을 상한값으로 바꾸면?",
           "choices": [
             "20",
             "100",
@@ -3268,16 +3781,16 @@ window.COURSES["ai-basics"] = {
         },
         {
           "id": "ml-prep-10",
-          "question": "IQR 경계로 clip한 결과에 대한 설명으로 옳은 것은?",
+          "question": "X_train_fixed에서 공부시간이 upper보다 큰 값만 upper로 바꾸는 코드는?",
           "choices": [
-            "모든 경계 밖의 행을 반드시 삭제한다",
-            "모든 값을 평균 한 값으로 바꾼다",
-            "자료 전체를 0과 1로만 바꾼다",
-            "목표값을 입력 특성으로 이동한다",
-            "경계 밖의 값을 경계값으로 바꾸며 행 수는 유지한다"
+            "X_train_fixed['공부시간'] = upper",
+            "X_train_fixed.loc[X_train_fixed['공부시간'] < upper, '공부시간'] = upper",
+            "X_train_fixed = X_train_fixed.drop(columns=['공부시간'])",
+            "X_train_fixed.loc[:, '점수'] = upper",
+            "X_train_fixed.loc[X_train_fixed['공부시간'] > upper, '공부시간'] = upper"
           ],
           "answer": 4,
-          "explanation": "클리핑은 값을 하한·상한으로 제한하는 보정이다. 행 삭제와 다르다.",
+          "explanation": "loc의 행 조건으로 상한보다 큰 값을 찾고 공부시간 열의 그 값들만 바꾼다.",
           "difficulty": "중"
         },
         {
@@ -3409,7 +3922,7 @@ window.COURSES["ai-basics"] = {
             [
               "강화학습",
               "환경에서 행동한 뒤 얻는 보상",
-              "누적 보상을 높이는 행동 전략: Q-learning, DQN 등"
+              "누적 보상을 높이는 행동 전략: 게임 조작·로봇 제어 등"
             ]
           ]
         },
@@ -3437,13 +3950,12 @@ window.COURSES["ai-basics"] = {
           "body": "강화학습의 에이전트는 환경을 관찰하고 행동을 선택하며 보상을 받는다. 한 번의 보상만이 아니라 장기적인 누적 보상을 높이는 정책을 학습한다. 게임 조작이나 로봇 제어가 예시다.",
           "type": "concept",
           "bullets": [
-            "Q-learning은 상태·행동의 가치를 학습하는 대표 방법이고, DQN은 신경망으로 행동 가치를 근사하는 방법이다.",
             "보상은 각 입력에 미리 붙은 정답 y와 같은 뜻이 아니다."
           ]
         },
         {
-          "title": "공통 흐름 · 나누기 → 학습 → 예측 → 평가",
-          "body": "지도학습에서는 X와 y를 함께 나눈다. 군집에서는 X만 나눠 새 표본에 적용하는 평가를 할 수 있다.",
+          "title": "학습 흐름 · 자료 준비 → fit → predict → 평가",
+          "body": "지도학습은 X와 y를 함께 훈련·테스트로 나눈다. 군집 실습은 전체 X에서 집단을 찾아 구조를 확인한다.",
           "type": "table",
           "columns": [
             "단계",
@@ -3452,29 +3964,29 @@ window.COURSES["ai-basics"] = {
           ],
           "rows": [
             [
-              "분리",
+              "자료 준비",
               "train_test_split(X, y, ...)",
-              "train_test_split(X, ...)"
+              "전체 X에서 사용할 특성 선택"
             ],
             [
-              "전처리",
-              "훈련 기준 fit_transform / 테스트 transform",
-              "훈련 기준 fit_transform / 테스트 transform"
+              "정규화",
+              "훈련 fit_transform / 테스트 transform",
+              "분석할 X를 fit_transform"
             ],
             [
               "학습",
               "model.fit(X_train, y_train)",
-              "model.fit(X_train)"
+              "model.fit(X_scaled)"
             ],
             [
-              "예측",
+              "결과 확인",
               "model.predict(X_test)",
-              "model.predict(X_test) → 군집 번호"
+              "model.predict(X_scaled) 또는 labels_"
             ],
             [
               "평가",
-              "실제 y_test와 예측값 비교",
-              "자료 간 거리와 할당 군집으로 구조 평가"
+              "y_test와 예측값 비교",
+              "X_scaled와 군집 labels로 실루엣 계산"
             ]
           ]
         },
@@ -3483,10 +3995,8 @@ window.COURSES["ai-basics"] = {
           "body": "훈련 자료는 모델의 계수·규칙을 학습하는 데 쓰고, 테스트 자료는 새 자료에 대한 성능을 평가하는 데 쓴다. 훈련 점수가 높다는 이유만으로 좋은 모델이라고 결론 내리지 않는다.",
           "type": "concept",
           "bullets": [
-            "test_size=0.2는 약 20%를 테스트용으로 남긴다. random_state는 무작위 분리의 재현에 사용하며 정확도를 높이는 값 자체는 아니다.",
-            "분류의 stratify=y는 정답 범주의 비율이 훈련·테스트에 비슷하게 유지되도록 나누는 설정이다. 연속적인 회귀 목표값에 그대로 쓰지 않는다.",
-            "모델이나 설정을 여러 번 골라야 할 때는 훈련 자료 안의 검증 자료나 교차검증을 사용한다. 최종 테스트 자료는 설정 선택에 반복 사용하지 않는다.",
-            "시계열처럼 순서가 중요한 자료에서는 단순 무작위 분리 대신 시간 순서를 고려한다."
+            "test_size=0.2는 약 20%를 테스트용으로 남긴다. random_state는 같은 분리를 재현하기 위한 설정이며 정확도를 보장하는 값이 아니다.",
+            "모델 학습에는 훈련 자료를 쓰고, 학습에 쓰지 않은 테스트 자료로 예측 결과를 평가한다."
           ]
         },
         {
@@ -3495,17 +4005,17 @@ window.COURSES["ai-basics"] = {
           "type": "concept",
           "bullets": [
             "실습은 scikit-learn 내장 당뇨병 자료의 bmi 특성 하나로 수치 목표를 예측한다. 자료는 442행이며 loader의 기본 특성값은 이미 조정된 값이다.",
-            "코드의 coef_는 계수, intercept_는 절편이다. 계수와 관찰된 관계만으로 원인·결과를 단정하지 않는다."
+            "특성 하나로 직선 y ≈ a×x+b의 관계를 학습한다."
           ]
         },
         {
           "title": "선형회귀 코드",
           "body": "자료 불러오기부터 분리·학습·예측·평가까지의 전체 예제다. 이 자료에는 결측치가 없어 결측치 대치를 생략한다. 선형회귀 예제에는 별도 최대최소 정규화를 적용하지 않는다.",
           "type": "code",
-          "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndata = load_diabetes(as_frame=True)\nX = data.data[['bmi']]  # 특성 하나라도 2차원 표로 선택\ny = data.target\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\n\nmae = mean_absolute_error(y_test, y_pred)\nmse = mean_squared_error(y_test, y_pred)\nrmse = mse ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint('기울기:', model.coef_[0])\nprint('절편:', model.intercept_)\nprint('MAE:', mae, 'MSE:', mse, 'RMSE:', rmse, 'R2:', r2)",
+          "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score\n\ndata = load_diabetes(as_frame=True)\nX = data.data[['bmi']]\ny = data.target\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nprint(r2_score(y_test, y_pred))  # 약 0.23",
           "bullets": [
-            "필요한 클래스와 함수만 각각의 sklearn 하위 모듈에서 가져온다. 학습에는 y_train, 평가에는 y_test를 사용한다.",
-            "이 설정의 테스트 결과는 MAE 약 52.26, RMSE 약 63.73, R² 약 0.23이다. R² 0.23을 분류 정확도 23%로 해석하지 않는다."
+            "학습에는 y_train, 평가에는 y_test를 사용한다.",
+            "예제의 R²는 약 0.23이다. 분류 정확도 23%라는 뜻은 아니다."
           ]
         },
         {
@@ -3551,13 +4061,12 @@ window.COURSES["ai-basics"] = {
         },
         {
           "title": "분류 코드",
-          "body": "X와 y를 함께 나누고, 훈련에서 구한 정규화 기준을 테스트에 적용한다. 세 종류이므로 정밀도·재현율·F1은 각 종류를 같은 비중으로 평균한 macro 값을 사용한다.",
+          "body": "자료를 나누고 훈련 기준으로 크기를 맞춘 뒤 가까운 이웃 5개의 정답으로 종류를 예측한다. 정확도와 혼동행렬로 결과를 확인한다.",
           "type": "code",
-          "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix\n\ndata = load_iris(as_frame=True)\nX = data.data\ny = data.target\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\nscaler = MinMaxScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nmodel = KNeighborsClassifier(n_neighbors=5)\nmodel.fit(X_train_scaled, y_train)\ny_pred = model.predict(X_test_scaled)\nprint('정확도:', accuracy_score(y_test, y_pred))\nprint('정밀도:', precision_score(y_test, y_pred, average='macro', zero_division=0))\nprint('재현율:', recall_score(y_test, y_pred, average='macro', zero_division=0))\nprint('F1:', f1_score(y_test, y_pred, average='macro', zero_division=0))\nprint(confusion_matrix(y_test, y_pred, labels=[0, 1, 2]))",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score, confusion_matrix\n\ndata = load_iris(as_frame=True)\nX = data.data\ny = data.target\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\nscaler = MinMaxScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\nmodel = KNeighborsClassifier(n_neighbors=5)\nmodel.fit(X_train_scaled, y_train)\ny_pred = model.predict(X_test_scaled)\nprint('정확도:', accuracy_score(y_test, y_pred))\nprint(confusion_matrix(y_test, y_pred))",
           "bullets": [
-            "zero_division=0은 계산 분모가 0인 경우 해당 지표를 0으로 처리하는 설정이다.",
-            "confusion_matrix는 행이 실제 종류, 열이 예측 종류다. 여기서는 labels=[0,1,2] 순서로 표시한다.",
-            "이 설정에서는 테스트 30개 중 29개를 맞혀 정확도가 약 0.967이다. 이 작은 내장 자료의 점수를 다른 분류 문제의 성능으로 일반화하지 않는다."
+            "정확도는 전체 예측 중 맞힌 비율이다.",
+            "혼동행렬의 행은 실제 종류, 열은 예측 종류다. 이 자료에서는 종류 0·1·2 순서로 표시된다."
           ]
         },
         {
@@ -3599,27 +4108,26 @@ window.COURSES["ai-basics"] = {
         },
         {
           "title": "k-means · 정답 없이 가까운 집단 찾기",
-          "body": "n_clusters는 만들 군집 수다. k-means는 자료를 가까운 중심에 할당하고 중심을 다시 구하는 과정을 반복한다. 중심 초기화에 따라 결과가 달라질 수 있어 random_state를 지정하고 n_init=10으로 여러 초기화를 비교한다.",
+          "body": "n_clusters는 만들 집단 수다. k-means는 각 자료를 가까운 중심에 묶고 중심을 다시 구하는 과정을 반복한다.",
           "type": "concept",
           "bullets": [
-            "이 예제는 두 특성의 가상 점 150개를 만든다. make_blobs가 함께 반환하는 생성용 정답은 _로 받아 사용하지 않는다.",
-            "새 자료에도 군집을 할당하는 흐름을 익히기 위해 X를 훈련·테스트로 나눈다. 전체 자료의 구조를 탐색하는 군집 분석에서는 전체 X에 학습하는 경우도 있다."
+            "붓꽃의 길이·너비 특성 4개만 사용한다. 실제 꽃 종류 정답은 모델에 전달하지 않는다.",
+            "정답 y 없이 입력 자료만 모델에 넣는다. 여기서는 전체 자료를 묶어 집단의 구조를 확인한다."
           ]
         },
         {
           "title": "k-means 코드",
-          "body": "fit에는 X만 전달한다. predict가 반환하는 값은 정답 예측값이 아니라 학습한 중심에 따른 군집 번호다. 실루엣은 테스트 점들과 그 점들의 할당 군집으로 구한다.",
+          "body": "fit에 입력 자료만 전달한다. cluster_centers_는 군집 중심, labels_는 학습 자료에 붙인 군집 번호다. 실루엣 계산에는 원래 특성 자료와 군집 번호를 따로 넣는다.",
           "type": "code",
-          "code": "from sklearn.datasets import make_blobs\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX, _ = make_blobs(n_samples=150, centers=3, cluster_std=0.7, random_state=42)\nX_train, X_test = train_test_split(X, test_size=0.2, random_state=42)\nscaler = MinMaxScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nmodel = KMeans(n_clusters=3, n_init=10, random_state=42)\nmodel.fit(X_train_scaled)           # 정답 y를 전달하지 않음\ncluster_pred = model.predict(X_test_scaled)\nprint('새 자료의 군집 번호:', cluster_pred)\nprint('훈련 관성:', model.inertia_)\nprint('테스트 실루엣:', silhouette_score(X_test_scaled, cluster_pred))",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.preprocessing import MinMaxScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndata = load_iris(as_frame=True)\nX = data.data\nscaler = MinMaxScaler()\nX_scaled = scaler.fit_transform(X)\nmodel = KMeans(n_clusters=3, random_state=42)\nmodel.fit(X_scaled)\npred = model.predict(X_scaled)\ncenters = model.cluster_centers_\nlabels = model.labels_\nprint('군집 중심:', centers.round(3))\nprint('군집 번호:', pred)\nprint('실루엣:', silhouette_score(X_scaled, labels))",
           "bullets": [
-            "군집 번호를 그대로 실제 종류의 번호와 비교해 정확도를 계산하면 안 된다. 번호 자체는 임의의 이름표다.",
-            "실루엣은 평가 자료의 할당 군집 수가 2개 이상이고 표본 수보다 작을 때 계산할 수 있다.",
-            "이 가상 자료의 훈련 관성은 약 0.423, 테스트 실루엣은 약 0.878이다. 지표는 자료·척도·분리에 따른 값이며 다른 과제의 정확도와 비교하지 않는다."
+            "표에 group 열을 붙여 확인하더라도 silhouette_score에 넣는 X에는 group 열을 포함하지 않는다. 군집 번호는 입력 특성이 아니다.",
+            "군집 번호 0·1·2는 임의의 이름표다. 실제 종류 번호와 직접 비교한 정확도로 판단하지 않는다."
           ]
         },
         {
           "title": "군집 평가지표",
-          "body": "정답 없이 계산하는 구조 지표는 분류 정확도와 의미가 다르다.",
+          "body": "실루엣은 같은 집단 안에서는 가까운지, 다른 집단과는 잘 떨어져 있는지 살피는 지표다.",
           "type": "table",
           "columns": [
             "지표",
@@ -3628,14 +4136,9 @@ window.COURSES["ai-basics"] = {
           ],
           "rows": [
             [
-              "관성 inertia",
-              "각 점에서 소속 중심까지 거리의 제곱합. model.inertia_는 훈련 자료의 값이다.",
-              "같은 자료·척도에서 작으면 내부가 조밀하지만 k를 늘리면 대체로 감소"
-            ],
-            [
               "실루엣 silhouette",
-              "같은 군집 내부의 가까움과 다른 군집과의 분리를 함께 평가한다. 범위는 −1~1이다.",
-              "대체로 클수록 잘 분리된 구조. 높은 값이 실제 의미 있는 집단을 증명하는 것은 아님"
+              "−1~1 범위이며 일반적으로 클수록 잘 분리된 구조다.",
+              "원래 특성 자료와 군집 번호를 따로 전달한다. 높은 값만으로 실제 의미 있는 집단을 증명하는 것은 아니다."
             ]
           ]
         },
@@ -3662,12 +4165,12 @@ window.COURSES["ai-basics"] = {
             [
               "비슷한 집단 찾기",
               "정답 없이 X",
-              "KMeans · 관성/실루엣"
+              "KMeans · 실루엣"
             ],
             [
               "행동 전략 학습",
               "환경 관찰·행동·보상",
-              "Q-learning, DQN 등 · 환경에 맞는 누적 보상 평가"
+              "환경에 맞는 행동 전략 · 누적 보상"
             ]
           ]
         }
@@ -3719,14 +4222,14 @@ window.COURSES["ai-basics"] = {
         },
         {
           "parts": [
-            "분류에서 정답 종류의 비율을 고려하는 분리 설정은 ",
+            "무작위 자료 분리를 같은 설정으로 재현하는 인자는 ",
             {
-              "answer": "stratify=y",
+              "answer": "random_state",
               "type": "text"
             },
             "다."
           ],
-          "explanation": "train_test_split에서 사용한다."
+          "explanation": "train_test_split에서 test_size는 테스트 자료의 비율을 정한다."
         },
         {
           "parts": [
@@ -3818,7 +4321,7 @@ window.COURSES["ai-basics"] = {
           "question": "종류가 0·1·2로 표시된 붓꽃을 예측하는 문제의 유형과 실습 모델은?",
           "choices": [
             "강화학습 / MinMaxScaler",
-            "결측치 대치 / SimpleImputer",
+            "자료 분리 / train_test_split",
             "지도학습 분류 / KNeighborsClassifier",
             "지도학습 회귀 / LinearRegression",
             "비지도 군집 / KMeans"
@@ -3832,7 +4335,7 @@ window.COURSES["ai-basics"] = {
           "question": "정답 종류 없이 비슷한 자료끼리 집단을 찾는 실습 모델은?",
           "choices": [
             "KNeighborsClassifier",
-            "SimpleImputer",
+            "MinMaxScaler",
             "train_test_split",
             "KMeans",
             "LinearRegression"
@@ -3885,16 +4388,16 @@ window.COURSES["ai-basics"] = {
         },
         {
           "id": "ml-train-8",
-          "question": "분류에서 train_test_split의 stratify=y를 사용하는 목적은?",
+          "question": "train_test_split(X,y,...)의 네 결과를 받는 올바른 순서는?",
           "choices": [
-            "정규화 범위를 0~1로 만들기",
-            "테스트 정답을 모델에 미리 학습시키기",
-            "정답 종류의 비율을 분리된 자료에 비슷하게 유지하기",
-            "목표 y를 입력 X에 합치기",
-            "회귀 직선의 기울기를 구하기"
+            "X_test, X_train, y_test, y_train",
+            "X, y, train_size, test_size",
+            "X_train, X_test, y_train, y_test",
+            "X_train, y_train, X_test, y_test",
+            "y_train, y_test, X_train, X_test"
           ],
           "answer": 2,
-          "explanation": "층화 분리는 분류의 정답 범주 비율을 고려한다.",
+          "explanation": "입력별로 훈련·테스트가 나온다. 먼저 X_train·X_test, 다음 y_train·y_test를 받는다.",
           "difficulty": "중"
         },
         {
@@ -3969,16 +4472,16 @@ window.COURSES["ai-basics"] = {
         },
         {
           "id": "ml-train-14",
-          "question": "군집 수를 늘리자 관성이 작아졌다. 적절한 판단은?",
+          "question": "실루엣을 계산할 때 넣는 자료로 옳은 것은?",
           "choices": [
-            "관성은 분류 정밀도이므로 1이 최선이다",
-            "관성은 늘 음수다",
-            "관성이 작아지면 실루엣은 반드시 정확히 1이다",
-            "관성은 k 증가에 따라 대체로 감소하므로 감소만으로 최적 군집 수를 단정하지 않는다",
-            "가장 작은 관성을 주는 가장 큰 k가 언제나 정답이다"
+            "군집 번호만 전달하고 특성은 생략한다",
+            "테스트 정답 y_test를 특성 열로 넣는다",
+            "군집 번호가 클수록 높은 점수로 처리한다",
+            "원래 특성 X_scaled와 군집 번호 labels를 따로 전달한다",
+            "군집 번호 group 열을 X_scaled에 합친 뒤 같은 번호를 다시 전달한다"
           ],
           "answer": 3,
-          "explanation": "관성 하나만으로 군집 수를 결정하지 않고 분리도·목적 등도 함께 살핀다.",
+          "explanation": "silhouette_score(X_scaled,labels)처럼 입력 특성과 군집 번호를 따로 전달한다. 군집 번호 열은 거리 계산용 특성에 넣지 않는다.",
           "difficulty": "상"
         },
         {
@@ -4284,10 +4787,6 @@ window.COURSES["ai-basics"] = {
       "url": "https://scikit-learn.org/stable/getting_started.html"
     },
     {
-      "title": "scikit-learn — 결측치 대치",
-      "url": "https://scikit-learn.org/stable/modules/impute.html"
-    },
-    {
       "title": "scikit-learn — MinMaxScaler",
       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html"
     },
@@ -4302,10 +4801,6 @@ window.COURSES["ai-basics"] = {
     {
       "title": "pandas — quantile",
       "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.quantile.html"
-    },
-    {
-      "title": "pandas — clip",
-      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.clip.html"
     },
     {
       "title": "Seaborn — heatmap",
@@ -4344,12 +4839,12 @@ window.COURSES["ai-basics"] = {
       "url": "https://gymnasium.farama.org/introduction/basic_usage/"
     },
     {
-      "title": "scikit-learn — SelectKBest",
-      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectKBest.html"
+      "title": "Python 공식 문서 — 기본 자료형",
+      "url": "https://docs.python.org/3/library/stdtypes.html"
     },
     {
-      "title": "scikit-learn — f_regression",
-      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.f_regression.html"
+      "title": "pandas 공식 문서 — fillna",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html"
     }
   ]
 };

@@ -28,37 +28,40 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 print(X_train.shape, X_test.shape)    # (9, 2), (3, 2)
 
-from sklearn.impute import SimpleImputer
+mean_train = X_train.copy()
+mean_test = X_test.copy()
+for column in X_train.columns:
+    average = X_train[column].mean()
+    mean_train[column] = mean_train[column].fillna(average)
+    mean_test[column] = mean_test[column].fillna(average)
 
-mean_imputer = SimpleImputer(strategy='mean')
-mean_train = mean_imputer.fit_transform(X_train)
-mean_test = mean_imputer.transform(X_test)
-print(mean_imputer.statistics_)  # 훈련 열별 평균: [20.125, 83.0]
+print(X_train['공부시간'].mean())  # 20.125
+print(mean_train.isna().sum())     # 두 열 모두 0
 
-from sklearn.impute import SimpleImputer
+X_train_filled = X_train.copy()
+X_test_filled = X_test.copy()
+for column in X_train.columns:
+    middle = X_train[column].median()
+    X_train_filled[column] = X_train_filled[column].fillna(middle)
+    X_test_filled[column] = X_test_filled[column].fillna(middle)
 
-imputer = SimpleImputer(strategy='median')
-X_train_filled = pd.DataFrame(
-    imputer.fit_transform(X_train), columns=X_train.columns, index=X_train.index
-)
-X_test_filled = pd.DataFrame(
-    imputer.transform(X_test), columns=X_test.columns, index=X_test.index
-)
-print(imputer.statistics_)       # [6.5, 86.5]
-print(X_train_filled.isna().sum()) # 각 열의 결측치 수 0
+print(X_train['공부시간'].median())  # 6.5
+print(X_train['출석률'].median())    # 86.5
+print(X_train_filled.isna().sum())    # 두 열 모두 0
 
-q1 = X_train_filled.quantile(0.25)
-q3 = X_train_filled.quantile(0.75)
-iqr = q3 - q1
-lower = q1 - 1.5 * iqr
-upper = q3 + 1.5 * iqr
+Q1 = X_train_filled['공부시간'].quantile(0.25)
+Q3 = X_train_filled['공부시간'].quantile(0.75)
+IQR = Q3 - Q1
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+print(Q1, Q3, lower, upper)  # 5.0, 8.0, 0.5, 12.5
 
-X_train_fixed = X_train_filled.clip(lower=lower, upper=upper, axis=1)
-X_test_fixed = X_test_filled.clip(lower=lower, upper=upper, axis=1)
-print(lower)
-print(upper)
-# 공부시간: Q1=5, Q3=8, IQR=3, 경계 [0.5, 12.5]
-# 훈련 자료의 공부시간 120은 상한 12.5로 보정
+X_train_fixed = X_train_filled.copy()
+X_test_fixed = X_test_filled.copy()
+X_train_fixed.loc[X_train_fixed['공부시간'] > upper, '공부시간'] = upper
+X_train_fixed.loc[X_train_fixed['공부시간'] < lower, '공부시간'] = lower
+X_test_fixed.loc[X_test_fixed['공부시간'] > upper, '공부시간'] = upper
+X_test_fixed.loc[X_test_fixed['공부시간'] < lower, '공부시간'] = lower
 
 from sklearn.preprocessing import MinMaxScaler
 
@@ -71,15 +74,6 @@ X_test_scaled = pd.DataFrame(
 )
 print(X_train_scaled.min())  # 각 열 0
 print(X_train_scaled.max())  # 각 열 1
-
-from sklearn.feature_selection import SelectKBest, f_regression
-
-selector = SelectKBest(score_func=f_regression, k=1)
-X_train_selected = selector.fit_transform(X_train_scaled, y_train)
-X_test_selected = selector.transform(X_test_scaled)
-selected_columns = X_train_scaled.columns[selector.get_support()]
-print(selected_columns.tolist())  # ['출석률']
-print(X_train_selected.shape, X_test_selected.shape)  # (9, 1), (3, 1)
 
 import matplotlib.pyplot as plt
 
